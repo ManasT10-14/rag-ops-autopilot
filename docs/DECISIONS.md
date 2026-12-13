@@ -1,0 +1,44 @@
+# Decisions — choices and why we made them
+
+Keep this file short. An architecture decision record (ADR) is a note about an important choice, not a daily essay. Only add a new one for a material decision (e.g., database choice, identity rules, adapter boundary). A proposal is not an accepted decision until you personally review it.
+
+## ADR-001 — Start with a deterministic local reference
+
+- Status: PROPOSED — review on Day 1 or Day 3.
+- Problem: a full production RAGOps stack is too large for a first learning month.
+- Options: use plain Python with local synthetic data; immediately integrate AdvancedRag; build a multi-service stack from day one.
+- Proposed: plain Python and a deterministic reference app. Use real RAG adapters later after the contracts and checks work.
+- Why: exact behavior is easier to learn and test, with no paid API or external service dependency.
+- Trade-off: synthetic prototype evidence cannot establish real LLM or production performance.
+- Revisit when: the end-to-end local slice passes and you have a tested adapter contract.
+- Accepted by / date: [fill in after your decision]
+
+## D01 — Product decisions for the four-week NovaCart pilot
+
+**Accepted by Manas on 13 December 2026.**
+
+1. **Refund answers** (`B16`, `C04`, `S18`). Give the applicable refund window and cite the policy revision when the order details establish that the refund policy applies.
+2. **Missing purchase date** (`C13`, `F09`, `S18`). Ask “Could you provide your purchase date so I can determine which refund policy applies to your order?” Wait for the date before giving a refund window.
+3. **Mandatory gift-card check** (`D01–D04`, `K03–K04`, `K07–K08`, `K10`, `S29`, `S67`, `S71`). The [G1 gift-card case (Q7)](plans/SHARED_EXAMPLE.md) is required for simulated release in this pilot. G1 makes a question answerable even if it has no historical citation to G1. The release gate checks for a result on the exact candidate independently of which tests impact analysis selected.
+
+| Gift-card check on the candidate | Gate outcome |
+|---|---|
+| Skipped (`NOT_RUN`) | `HOLD` for missing evidence, assuming no hard failure. |
+| Failed | `REJECT`. |
+| Passed | `ELIGIBLE` only when all other required evidence passes and valid human approval matches the exact candidate. |
+
+Freeze the mandatory test set before candidate evaluation. A candidate's results cannot change which checks it is required to pass. In the long-term product, make mandatory and audit-only sets configurable according to risk, business requirements, and the scope of the change.
+
+## ADR template (copy only when you need a decision)
+
+- ID and title:
+- Date / status (PROPOSED / ACCEPTED / SUPERSEDED):
+- Problem:
+- Two or more options:
+- Decision and why:
+- Downside / limitation:
+- What would make us reconsider:
+- Relevant tests / spec IDs:
+- Accepted by / date:
+
+Suggested future decisions (not yet accepted): D05 revision identity and immutability; D10 persistence or in-memory fallback; D18 selection budget; D25 gate rules. Fill them only after you actually understand the options.
