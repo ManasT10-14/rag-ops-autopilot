@@ -1,9 +1,18 @@
 # Progress — facts, not calendar promises
 
-**Last verified commit:** none recorded yet.
-**Current ticket:** D02 — DONE.
+**Latest recorded push:** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
+**Last signed-off ticket:** D02 — DONE.
 **Last application test run:** `NOT_RUN`. D02 verified the pytest installation.
 **Next action:** Start [D03 — Set Codex context](plans/WEEK_01.md#d03--day-3-set-codex-context-10-dec-2026) in the next session.
+
+## Latest development checkpoint
+
+- **Resume point:** [D03 — Set Codex context](ACTIVE_MILESTONE.md), `NOT_STARTED`, after D01 scope and D02 workspace sign-off. Start by writing the three revision registry acceptance examples in your own words. Then review the README and the Week 1 scope against them.
+- **Implementation:** The checkpoint contains planning and environment setup. The CLI, registry, application tests and evaluations are pending.
+- **Verification (13 December 2026):** A fresh Windows clone with the proposed setup files installed the locked environment and reported Python 3.15.3 and pytest 9.2.0. `python -m pytest -q` collected zero tests (exit `5`). A local Git rehearsal recovered an unfinished checkpoint and rejected a divergent fast-forward. Codespaces, Codex Cloud and hosted CI runs are pending.
+- **Decisions and ownership:** [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. ADR-001 remains proposed. The D03 identity and immutability teach-back and owner approval are pending. The [learning log](LEARNING_LOG.md) is for the owner's own entries.
+- **Git:** Published baseline is `main` at `8738b83`. The designated development branch is `codex/ragops-dev`. Use the branch tip containing this handoff as its checkpoint SHA and confirm it against GitHub before switching devices.
+- **Open setup work:** Verify Codespaces and Codex Cloud against the first published development checkpoint. See [setup and handoff procedures](DEVELOPMENT.md).
 
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
@@ -39,6 +48,8 @@
 - Commit ID (if reviewed and committed):
 - Next smallest step / blocker:
 - Week gate: pending / met / not met (only for review days)
+
+When handing off, refresh the latest checkpoint above with the branch, last published base if useful, relevant code or files, actual test and evaluation results, bugs or unresolved questions, pending approval or teach-back, and the exact next action. Link to decisions and owner learning records. Identify the checkpoint commit by the published branch SHA after committing. Keep public notes focused on project facts.
 
 ## Status meanings
 

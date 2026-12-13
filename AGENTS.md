@@ -10,10 +10,17 @@ I am Manas, an AI engineering student. I know Python, DSA and RAG concepts, but 
 - Current approved scope and ticket: docs/ACTIVE_MILESTONE.md.
 - Daily tickets: docs/plans/WEEK_01.md through WEEK_04.md.
 - Shared fictional fixture: docs/plans/SHARED_EXAMPLE.md.
-- Actual verified state: docs/PROGRESS.md. Decisions: docs/DECISIONS.md.
+- Actual verified state and latest handoff: docs/PROGRESS.md. Decisions: docs/DECISIONS.md.
 - Learning method: docs/RAGOps_28_Day_Codex_Ownership_Guide.md (read the relevant day only).
+- Laptop and phone setup, synchronization and handoffs: docs/DEVELOPMENT.md.
 
 Read the active ticket and necessary spec rows/files. Inspect the actual repository and current changes. If a document is missing or conflicts with code, report it; never invent the missing state. The master is the full product vision, not permission to build everything. All unimplemented features remain backlog.
+
+## Device switching
+
+On every new Local or Cloud Codex session, identify the branch and commit, inspect the working tree, and read `docs/ACTIVE_MILESTONE.md` plus the latest checkpoint in `docs/PROGRESS.md` before proposing work. Use `docs/DECISIONS.md`, the active day's plan and guide, and the owner's recorded learning as the task requires. GitHub's published development branch is the shared checkpoint across Local Codex, Codex Cloud and Codespaces.
+
+Use the procedures in [Development](docs/DEVELOPMENT.md#session-commands) when Manas says “Resume RAGOps development,” “Prepare a development handoff,” “Switch back to local development,” or “End today's RAGOps session.” Inspect before synchronizing, fast-forward only on a clean checkout, and report the branch and commit that the next environment can use. A handoff keeps ongoing work resumable. Manas still owns review, approvals, milestone sign-off, learning-log entries, and authorization to commit and push.
 
 ## Workflow — one ticket at a time
 
@@ -27,7 +34,7 @@ Read the active ticket and necessary spec rows/files. Inspect the actual reposit
 ## Local development
 
 - First four weeks: small deterministic local RAG-like reference and RAGOps control logic using synthetic NovaCart policies. No real external RAG integration until intentionally scheduled.
-- Windows / PowerShell. Check working directory and interpreter. When the project .venv exists, use .\.venv\Scripts\python.exe -m pytest -q from the repository root. For focused tests, append the actual test path; don't assume files exist. If setup is missing, state that and help me diagnose it first.
+- Check working directory and interpreter. Use `uv sync --locked` to set up or refresh dependencies. On Windows, use `./.venv/Scripts/python.exe -m pytest -q` from the repository root. On Linux, use `uv run --locked python -m pytest -q`. For focused tests, append the actual test path and check that it exists. Report missing setup or zero collected tests accurately.
 - Choose a dependency only after explaining the need, simpler alternatives, installed/tested version and trade-offs. Ask before adding dependencies or changing the schema. Never change system execution policy.
 - Keep tests deterministic. Use temporary test files/databases, explicit dates, seed and fixture IDs. Gold (trusted expected results) is evaluator/test data only. Runtime, retrieval, selection and diagnosis must not read gold or injected fault labels. Do not request my private holdout.
 
