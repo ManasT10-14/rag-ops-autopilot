@@ -34,7 +34,7 @@ Use the procedures in [Development](docs/DEVELOPMENT.md#session-commands) when M
 ## Local development
 
 - First four weeks: small deterministic local RAG-like reference and RAGOps control logic using synthetic NovaCart policies. No real external RAG integration until intentionally scheduled.
-- Check working directory and interpreter. Use `uv sync --locked` to set up or refresh dependencies. On Windows, use `./.venv/Scripts/python.exe -m pytest -q` from the repository root. On Linux, use `uv run --locked python -m pytest -q`. For focused tests, append the actual test path and check that it exists. Report missing setup or zero collected tests accurately.
+- Check the repository root and interpreter. Use the existing Python 3.15.3 project `.venv` and run `uv sync --locked` when setup is missing or dependencies change. From the repository root, run `.\.venv\Scripts\python.exe -m pytest -q` in Windows PowerShell or `uv run --locked python -m pytest -q` on Linux. To use the existing Cloud Linux interpreter directly, run `./.venv/bin/python -m pytest -q`. For focused tests, append a verified test path. Diagnose missing setup and report zero collected tests accurately.
 - Choose a dependency only after explaining the need, simpler alternatives, installed/tested version and trade-offs. Ask before adding dependencies or changing the schema. Never change system execution policy.
 - Keep tests deterministic. Use temporary test files/databases, explicit dates, seed and fixture IDs. Gold (trusted expected results) is evaluator/test data only. Runtime, retrieval, selection and diagnosis must not read gold or injected fault labels. Do not request my private holdout.
 

@@ -4,14 +4,14 @@ Keep this file short. An architecture decision record (ADR) is a note about an i
 
 ## ADR-001 — Start with a deterministic local reference
 
-- Status: PROPOSED — review on Day 1 or Day 3.
+- Status: ACCEPTED.
 - Problem: a full production RAGOps stack is too large for a first learning month.
 - Options: use plain Python with local synthetic data; immediately integrate AdvancedRag; build a multi-service stack from day one.
-- Proposed: plain Python and a deterministic reference app. Use real RAG adapters later after the contracts and checks work.
-- Why: exact behavior is easier to learn and test, with no paid API or external service dependency.
+- Decision: start with a plain-Python, deterministic local reference using synthetic data. Keep the reference for regression testing after integrating a real RAG application.
+- Why: deterministic behavior makes failures reproducible and easier to debug. Minimal dependencies let us verify the core reliability workflow independently of LLM variability and external services.
 - Trade-off: synthetic prototype evidence cannot establish real LLM or production performance.
-- Revisit when: the end-to-end local slice passes and you have a tested adapter contract.
-- Accepted by / date: [fill in after your decision]
+- Revisit when: the end-to-end local slice passes and the adapter contract is tested. Add LangChain, LangGraph, real embeddings, vector databases, or other dependencies only when a specific requirement justifies them.
+- Accepted by / date: Manas, 13 December 2026.
 
 ## D01 — Product decisions for the four-week NovaCart pilot
 

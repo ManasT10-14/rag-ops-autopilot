@@ -1,22 +1,22 @@
 # Progress — facts, not calendar promises
 
-**Latest recorded push:** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
-**Last signed-off ticket:** D02 — DONE.
-**Last application test run:** `NOT_RUN`. D02 verified the pytest installation.
-**Next action:** Start [D03 — Set Codex context](plans/WEEK_01.md#d03--day-3-set-codex-context-10-dec-2026) in the next session.
+**Published main baseline** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
+**Last signed-off ticket** [D03 — DONE](#d03-sign-off--14-december-2026).
+**Last application test run** `NOT_RUN`. The latest Cloud pytest check collected zero tests (exit code 5).
+**Next action** Start [D04 — First tiny program and test](plans/WEEK_01.md#d04--day-4-first-tiny-program-and-test-11-dec-2026) when Manas selects it.
 
 ## Latest development checkpoint
 
-- **Resume point:** [D03 — Set Codex context](ACTIVE_MILESTONE.md), `NOT_STARTED`, after D01 scope and D02 workspace sign-off. Start by writing the three revision registry acceptance examples in your own words. Then review the README and the Week 1 scope against them.
-- **Implementation:** The checkpoint contains planning and environment setup. The CLI, registry, application tests and evaluations are pending.
-- **Verification (13 December 2026):** A fresh Windows clone with the proposed setup files installed the locked environment and reported Python 3.15.3 and pytest 9.2.0. `python -m pytest -q` collected zero tests (exit `5`). A local Git rehearsal recovered an unfinished checkpoint and rejected a divergent fast-forward. Codespaces, Codex Cloud and hosted CI runs are pending.
-- **Decisions and ownership:** [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. ADR-001 remains proposed. The D03 identity and immutability teach-back and owner approval are pending. The [learning log](LEARNING_LOG.md) is for the owner's own entries.
-- **Git:** Published baseline is `main` at `8738b83`. The designated development branch is `codex/ragops-dev`. Use the branch tip containing this handoff as its checkpoint SHA and confirm it against GitHub before switching devices.
-- **Open setup work:** Verify Codespaces and Codex Cloud against the first published development checkpoint. See [setup and handoff procedures](DEVELOPMENT.md).
+- **Resume point** [D03 — Set Codex context](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D04, start with the owner exercise and a read-only plan for the CLI smoke test.
+- **Implementation** The checkpoint contains portable environment setup and the reviewed D03 documentation, including the registry acceptance examples. The CLI, registry, application tests and evaluations are pending.
+- **Verification (13–14 December 2026)** A fresh Windows clone installed the locked environment and reported Python 3.15.3 and pytest 9.2.0. `python -m pytest -q` collected zero tests (exit `5`). A local Git rehearsal recovered an unfinished checkpoint and rejected a divergent fast-forward. In Cloud Linux, `uv sync --locked --offline --check` verified the existing environment with no changes. Python reported 3.15.3 and pytest 9.2.0. `uv run --no-sync python -m pytest -q -p no:cacheprovider` collected zero tests (exit `5`).
+- **Decisions and ownership** The [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. Manas accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference), completed the D03 teach-back, and deferred his [learning log](LEARNING_LOG.md) entry.
+- **Git** The D03 handoff builds on `8bf7dfa` (`Set up portable RAGOps development`) on `codex/ragops-dev`. The GitHub branch tip containing this handoff is its published SHA. Confirm it before switching devices.
+- **Open setup work** Verify Codespaces and hosted CI against the published checkpoint. See the [setup and handoff procedures](DEVELOPMENT.md).
 
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
-| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01 and D02 signed off. Week 1 gate pending. |
+| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D03 signed off. Week 1 gate pending. |
 | W02 | 15–21 Dec 2026 | NOT_STARTED | — |
 | W03 | 22–28 Dec 2026 | NOT_STARTED | — |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
@@ -36,6 +36,14 @@
 - **Python and pytest** Manas used `uv` 0.11.16 to create `.venv` and install pytest there. Running `.\.venv\Scripts\python.exe` reported its executable under the project’s `.venv` and Python `3.15.3`. Running `.\.venv\Scripts\python.exe -m pytest --version` reported `pytest 9.2.0`.
 - **Teach-back** Manas correctly explained that `AM README.md` combines a staged addition with an unstaged edit. After the exercise, Git showed `?? README.md` and `!! .venv/`.
 - **Application tests** `NOT_RUN`. The session verified workspace setup and preserved the Day 1 records. Week 1 acceptance remains pending.
+
+## D03 sign-off — 14 December 2026
+
+- **Status** DONE. Manas reviewed and approved the four D03 documentation changes and accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference). The deterministic reference will remain useful for regression testing after real RAG integration.
+- **Teach-back evidence** In the desk exercise, Manas predicted three revisions across two logical document IDs. He explained why reingestion and a rename reuse a revision and why identical bytes can belong to distinct documents. He also explained how the active milestone defines the current scope and how `AGENTS.md` and the progress log guide the session.
+- **Verification** The milestone records all four registry acceptance examples. Application tests are `NOT_RUN`. The prior Cloud pytest command collected zero tests and exited with code 5. The Week 1 gate is pending.
+- **Learning log** Manas deferred his own entry to a later session.
+- **Next** When Manas selects D04, begin with the owner exercise and a read-only plan for the CLI smoke test.
 
 ## Daily entry (copy one each day, 5 minutes)
 
