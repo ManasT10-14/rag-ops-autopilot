@@ -1,24 +1,27 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
-**Last signed-off ticket** [D04 — DONE](#d04-sign-off--19-december-2026).
-**Last application test run** 19 December 2026, local Windows, `1 passed` (exit code 0).
-**Next action** Start [D05 — Design core data model](plans/WEEK_01.md#d05--day-5-design-core-data-model-12-dec-2026) when Manas selects it.
+**Last signed-off ticket** [D05 — DONE](#d05-sign-off--19-december-2026).
+**Last application test run** 19 December 2026, local Windows, `28 passed` (exit code 0).
+**Next action** Start [D06 — Register revisions immutably](plans/WEEK_01.md#d06--day-6-register-revisions-immutably-13-dec-2026) after Manas selects it.
 
 ## Latest development checkpoint
 
-- **Resume point** [D04 — First tiny program and test](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D05, begin with the owner exercise and a read-only plan for the core data model.
-- **Implementation** The local package contains `ragops/__init__.py` with `status()`, `ragops/__main__.py` with the CLI entry point, and `tests/test_cli.py` with the behavioral smoke test. The registry acceptance examples remain in the milestone. Data model, registry and evaluations are pending.
+- **Resume point** [D05 — Design core data model](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D06, begin with the revision registry count predictions and the read-only implementation plan.
+- **Implementation** The local package retains `ragops/__init__.py` with `status()`, `ragops/__main__.py` with the CLI entry point, and `tests/test_cli.py` with the behavioral smoke test. D05 adds `ragops/models.py` with immutable `DocumentRevision` records and `tests/test_models.py` with 27 cases covering stable hashes, distinct document and revision identities, semantic metadata, dates and immutability. The registry acceptance examples remain in the milestone. Registry and evaluations are pending.
+- **D05 verification (19 December 2026)** On Python 3.15.3, `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py --tb=short` initially reported `26 failed, 1 passed` (exit 1) because computed identities were empty and malformed dates and mutable references were accepted. After the approved implementation, `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py` reported `27 passed in 0.15s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `28 passed in 0.26s` (both exit 0). A separate sample confirmed identical hashes with different document IDs or scopes, distinct revision IDs, R2's separate observation and effective dates, and rejection of `2026-02-30`. This verifies model portions of B04–B06, B09–B10 and prerequisites for S02–S04; registry history and deduplication will be tested in D06.
+- **D05 sign-off verification (19 December 2026)** The focused model tests were rerun and reported `27 passed in 0.17s` (exit 0). The full suite was rerun and reported `28 passed in 0.41s` (exit 0). Manas reported successful independent pytest checks, completed the teach-back and authorized sign-off and the scoped local commit. See [D05 sign-off](#d05-sign-off--19-december-2026).
+- **D05 local checkpoint** The development branch `ragops-dev` matched `origin/ragops-dev` at `5077247c8fd89659c57a90aef26937bc9b65313c` at resume. The scoped commit containing this sign-off records the reviewed D05 work locally. Existing owner workflow-document and scratch-file changes are separate. Publishing requires explicit authorization.
 - **Verification (19 December 2026)** The focused CLI smoke test initially ran the package successfully and failed its output assertion (`''` vs `LOCAL PILOT\n`, exit 1). After implementation, the CLI printed `LOCAL PILOT` (exit 0), and the focused and full pytest runs each reported `1 passed` (exit 0). Manas independently ran the CLI and full suite and reported the expected output and `1 passed in 0.67s`.
 - **Verification (13–14 December 2026)** A fresh Windows clone installed the locked environment and reported Python 3.15.3 and pytest 9.2.0. `python -m pytest -q` collected zero tests (exit `5`). A local Git rehearsal recovered an unfinished checkpoint and rejected a divergent fast-forward. In Cloud Linux, `uv sync --locked --offline --check` verified the existing environment with no changes. Python reported 3.15.3 and pytest 9.2.0. `uv run --no-sync python -m pytest -q -p no:cacheprovider` collected zero tests (exit `5`).
-- **Decisions and ownership** The [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. Manas accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference) and completed the D03 and D04 teach-backs. He previously deferred his D03 [learning log](LEARNING_LOG.md) entry.
+- **Decisions and ownership** The [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. Manas accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference) and [ADR-002](DECISIONS.md#adr-002--revision-identity-and-immutability) and completed the D03–D05 teach-backs. He previously deferred his D03 [learning log](LEARNING_LOG.md) entry.
 - **Git** The signed-off D04 commit `da6967a` (`feat: complete RAGOps D04 status CLI and smoke test`) remains in the history of the shared development branch `ragops-dev`. The native GitHub branch rename and documentation/CI migration were published at `cd973d4` (`chore: rename development branch to ragops-dev`). Compare the latest local and published SHAs before resuming on another device.
 - **Branch migration verification (19 December 2026)** The local and GitHub branches matched at `cd973d4`. A fresh clone ran the CLI and reported `1 passed`; separate standard-clone and single-branch-clone rehearsals fast-forwarded from the D03 checkpoint to the renamed branch with the correct upstream and matching SHAs. [GitHub Actions run 50493211141](https://github.com/ManasT10-14/rag-ops-autopilot/actions/runs/50493211141) succeeded on Ubuntu, with locked dependency setup, Python 3.15.3, pytest 9.2.0 and `1 passed`. The saved RAGOps Codex Cloud environment was reported ready and runnable with `main` as its configured starting ref. Select `ragops-dev` when starting the development task.
 - **Open setup work** Verify any actual saved Codespace or existing Cloud task checkout when it is next opened. The Codespaces API returned HTTP 403 for the existing GitHub credential, and the existing Cloud task's checkout was not inspected. Follow the [branch migration procedure](DEVELOPMENT.md#existing-checkouts-after-the-branch-rename) to preserve local work and confirm the new upstream. See the [setup and handoff procedures](DEVELOPMENT.md).
 
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
-| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D04 signed off. Week 1 gate pending. |
+| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D05 signed off. Week 1 gate pending. |
 | W02 | 15–21 Dec 2026 | NOT_STARTED | — |
 | W03 | 22–28 Dec 2026 | NOT_STARTED | — |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
@@ -55,6 +58,16 @@
 - **Passing checks** `.\.venv\Scripts\python.exe -m ragops` printed `LOCAL PILOT` (exit 0). The focused test and `.\.venv\Scripts\python.exe -m pytest -q` each reported `1 passed` (exit 0). Manas independently obtained `LOCAL PILOT` and `1 passed in 0.67s`.
 - **Teach-back evidence** Manas explained that importing `ragops` defines the status function and that calling it returns `LOCAL PILOT`. He correctly identified the output assertion as the one that would fail if the status became `LIVE`.
 - **Next** D05, core data model. The Week 1 registry gate remains pending.
+
+## D05 sign-off — 19 December 2026
+
+- **Status** DONE. Manas proposed and reviewed the frozen document revision model, approved implementation after the meaningful failing tests, reported passing independent pytest checks, completed the teach-back and authorized the scoped local commit.
+- **Deliverable** `ragops/models.py`, `tests/test_models.py`, and accepted [ADR-002](DECISIONS.md#adr-002--revision-identity-and-immutability). Stable SHA-256 fingerprints, deterministic revision identities, explicit dates and scope, and immutable supersession references are implemented with the Python standard library. Model portions of B04–B06, B09–B10 and prerequisites for S02–S04 were verified.
+- **Test-first evidence** `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py --tb=short` initially reported `26 failed, 1 passed` (exit 1) because computed identities were empty and validation was missing. The reviewed test expectations remained in place.
+- **Passing checks** At sign-off, `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py` reported `27 passed in 0.17s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `28 passed in 0.41s` (both exit 0). Manas independently reported passing pytest results without providing the terminal output or exact counts.
+- **Teach-back evidence** Manas explained that identical text under another document ID has the same content hash and a distinct revision identity, that R2 is known on November 5 but only becomes effective on November 10, and that its supersession references must stay immutable. After discussion of explicit supersession, he correctly identified that R4's tuple contains only R2 if the owner declares supersession of R2 alone.
+- **Lesson** The tuple preserves nested immutability, and explicit policy metadata determines supersession. Observation order alone cannot establish applicability or supersession.
+- **Next** D06, in-memory immutable revision registry. Registry ingestion, historical lookup, deduplication and rename behavior remain pending. The Week 1 gate is pending.
 
 ## Daily entry (copy one each day, 5 minutes)
 

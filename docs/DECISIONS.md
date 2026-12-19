@@ -29,6 +29,18 @@ Keep this file short. An architecture decision record (ADR) is a note about an i
 
 Freeze the mandatory test set before candidate evaluation. A candidate's results cannot change which checks it is required to pass. In the long-term product, make mandatory and audit-only sets configurable according to risk, business requirements, and the scope of the change.
 
+## ADR-002 — Revision identity and immutability
+
+- Status: ACCEPTED.
+- Problem: distinguish policy identity, identical content and changes to policy applicability while preserving historical versions.
+- Options: mutable dictionaries, frozen Python dataclasses, or an external validation library.
+- Decision: a frozen `DocumentRevision` dataclass using the existing Python standard library. Calculate `content_hash` from SHA-256 of the exact UTF-8 text. Calculate `revision_id` from SHA-256 of canonical UTF-8 JSON (sorted keys, compact separators) containing `doc_id`, `content_hash`, `valid_from`, `valid_to`, `scope`, `source_id`, `owner`, `authority`, `authorized`, and `supersedes` in its declared tuple order. A source ID identifies a stable source; a filename and `observed_at` are outside revision identity. D06 will preserve the original observation record when a matching revision is reingested.
+- Time and validation: use explicit canonical `YYYY-MM-DD` dates, known validity intervals with inclusive starts and exclusive ends, and a required observation date. An explicit `valid_from=None` preserves an unknown effective date; `valid_to=None` denotes an open end. Reject malformed dates, empty or missing required identity/scope fields, and invalid intervals. Never infer effective dates or authority. Store explicitly declared supersession references as an immutable tuple of revision IDs. The order in which revisions are observed does not establish supersession.
+- Why: explicit fields, stable identities and immutable values help retain the evidence for historical answers. The model requires no new dependency.
+- Trade-off: the pilot uses date precision, explicit scope and authority labels, and simple validation. Eligibility, authority ranking, registry deduplication, rename workflow and persistence require later tickets.
+- Relevant tests / spec IDs: `tests/test_models.py`; B04–B06, B09–B10, model prerequisites of S02–S04.
+- Accepted by / date: Manas, 19 December 2026, following review of the model contract and test-first results.
+
 ## ADR template (copy only when you need a decision)
 
 - ID and title:
@@ -41,4 +53,4 @@ Freeze the mandatory test set before candidate evaluation. A candidate's results
 - Relevant tests / spec IDs:
 - Accepted by / date:
 
-Suggested future decisions (not yet accepted): D05 revision identity and immutability; D10 persistence or in-memory fallback; D18 selection budget; D25 gate rules. Fill them only after you actually understand the options.
+Suggested future decisions (not yet accepted): D10 persistence or in-memory fallback; D18 selection budget; D25 gate rules. Fill them only after you actually understand the options.
