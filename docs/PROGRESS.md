@@ -1,14 +1,15 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
-**Last signed-off ticket** [D05 — DONE](#d05-sign-off--19-december-2026).
-**Last application test run** 19 December 2026, local Windows, `28 passed` (exit code 0).
-**Next action** Start [D06 — Register revisions immutably](plans/WEEK_01.md#d06--day-6-register-revisions-immutably-13-dec-2026) after Manas selects it.
+**Last signed-off ticket** [D06 — DONE](#d06-sign-off--19-december-2026).
+**Last application test run** 19 December 2026, local Windows, `40 passed` (exit code 0).
+**Next action** Start [D07 — Week 1 review](plans/WEEK_01.md#d07--day-7-week-1-review-14-dec-2026) when Manas selects it.
 
 ## Latest development checkpoint
 
-- **Resume point** [D05 — Design core data model](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D06, begin with the revision registry count predictions and the read-only implementation plan.
-- **Implementation** The local package retains `ragops/__init__.py` with `status()`, `ragops/__main__.py` with the CLI entry point, and `tests/test_cli.py` with the behavioral smoke test. D05 adds `ragops/models.py` with immutable `DocumentRevision` records and `tests/test_models.py` with 27 cases covering stable hashes, distinct document and revision identities, semantic metadata, dates and immutability. The registry acceptance examples remain in the milestone. Registry and evaluations are pending.
+- **Resume point** [D06 — Register revisions immutably](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D07, begin with his independent CLI/test checks, registry inspection and a new input prediction, then review the Week 1 gate.
+- **Implementation** The local package retains the D04 CLI and its smoke test, the D05 immutable `DocumentRevision` model and 27 model tests, and now includes `ragops/registry.py` with `RevisionRegistry` and 12 cases in `tests/test_registry.py`. The registry uses a revision ID lookup and ordered document histories, reuses the original observation on duplicate registration, and returns immutable history snapshots. The registry acceptance examples remain in the milestone. Persistence, policy eligibility, retrieval and evaluations are pending.
+- **D06 verification (19 December 2026)** The test-first run of `.\.venv\Scripts\python.exe -m pytest -q tests/test_registry.py --tb=short` reported `10 failed, 2 passed in 0.57s` (exit 1) against the minimal interface. After implementation, the unchanged focused suite reported `12 passed in 0.08s` and the full suite reported `40 passed in 0.29s`. At sign-off the focused and full checks reported `12 passed in 0.08s` and `40 passed in 0.24s` (both exit 0). Manas independently reported the expected command results and completed the teach-back. The [D06 sign-off](#d06-sign-off--19-december-2026) records the exact scope. The pre-sign-off local and remote development tips matched at `5c0f595`.
 - **D05 verification (19 December 2026)** On Python 3.15.3, `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py --tb=short` initially reported `26 failed, 1 passed` (exit 1) because computed identities were empty and malformed dates and mutable references were accepted. After the approved implementation, `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py` reported `27 passed in 0.15s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `28 passed in 0.26s` (both exit 0). A separate sample confirmed identical hashes with different document IDs or scopes, distinct revision IDs, R2's separate observation and effective dates, and rejection of `2026-02-30`. This verifies model portions of B04–B06, B09–B10 and prerequisites for S02–S04; registry history and deduplication will be tested in D06.
 - **D05 sign-off verification (19 December 2026)** The focused model tests were rerun and reported `27 passed in 0.17s` (exit 0). The full suite was rerun and reported `28 passed in 0.41s` (exit 0). Manas reported successful independent pytest checks, completed the teach-back and authorized sign-off and the scoped local commit. See [D05 sign-off](#d05-sign-off--19-december-2026).
 - **D05 checkpoint** The reviewed D05 work and sign-off are recorded in commit `eb227a0` (`feat: complete RAGOps D05 core data model`) on `ragops-dev`. Manas authorized publishing D05 and established that the day sign-off command authorizes both the scoped commit and its safe push. Follow [the sign-off procedure](../AGENTS.md#sign-off-the-day) and compare the local and published SHAs before switching devices. Owner scratch files are separate from the day commit.
@@ -21,7 +22,7 @@
 
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
-| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D05 signed off. Week 1 gate pending. |
+| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D06 signed off. Week 1 gate pending D07 review. |
 | W02 | 15–21 Dec 2026 | NOT_STARTED | — |
 | W03 | 22–28 Dec 2026 | NOT_STARTED | — |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
@@ -68,6 +69,16 @@
 - **Teach-back evidence** Manas explained that identical text under another document ID has the same content hash and a distinct revision identity, that R2 is known on November 5 but only becomes effective on November 10, and that its supersession references must stay immutable. After discussion of explicit supersession, he correctly identified that R4's tuple contains only R2 if the owner declares supersession of R2 alone.
 - **Lesson** The tuple preserves nested immutability, and explicit policy metadata determines supersession. Observation order alone cannot establish applicability or supersession.
 - **Next** D06, in-memory immutable revision registry. Registry ingestion, historical lookup, deduplication and rename behavior remain pending. The Week 1 gate is pending.
+
+## D06 sign-off — 19 December 2026
+
+- **Status** DONE. Manas approved the two-dictionary registry design, reviewed the failing acceptance tests, approved implementation, reported the expected results of independent pytest checks, completed the teach-back and authorized the scoped commit and publication.
+- **Deliverable** `ragops/registry.py` and `tests/test_registry.py`. The in-memory `RevisionRegistry` retains unique `DocumentRevision` records by revision ID, keeps a separate ordered history per logical document and returns tuple snapshots. It provides `register`, `get`, `history` and `len` with no new dependencies or changes to the D05 model.
+- **Test-first evidence** `.\.venv\Scripts\python.exe -m pytest -q tests/test_registry.py --tb=short` initially reported `10 failed, 2 passed in 0.57s` (exit 1). The interface stored no revisions, could not retrieve R1 and returned the duplicate's later observation date. The two missing-record cases passed. The reviewed test file stayed unchanged through implementation.
+- **Passing checks** At sign-off, `.\.venv\Scripts\python.exe -m pytest -q tests/test_registry.py` reported `12 passed in 0.08s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `40 passed in 0.24s` (both exit 0). Manas reported the expected independent results without supplying exact terminal counts. A separate executed example produced counts `1, 1, 2, 3, 3`, retrieved R1's 30-day text after R2 and preserved R1's original `2026-01-01` observation after reingestion.
+- **Verified scope** Registry portions of B04–B06 and S02–S04: immutable historical lookup, deduplication of the same revision, distinct identities for identical bytes under different logical IDs or meaningful metadata, and a temporary-file rename with the existing logical/source IDs explicitly supplied. A matching filename and bytes under another document do not merge histories. The tests also cover immutable snapshots, registration order, `KeyError` for an unknown revision and empty history for an unknown document. Automatic identity discovery, section diffs, indexing, evaluation and persistence remain pending.
+- **Teach-back evidence** Manas predicted all five registry counts, identified revision ID as the duplicate-check key with average O(1) dictionary lookup, explained why content alone is insufficient and why the original observation date is retained. After discussion of history versus supersession, he identified the collection's immutability as well as the frozen records. Returning the internal list would allow a caller to clear or reorder stored history.
+- **Next** D07, Week 1 review. Verify the foundation against the Week 1 gate before progressing to dependent work.
 
 ## Daily entry (copy one each day, 5 minutes)
 
