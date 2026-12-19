@@ -1,22 +1,23 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Manas pushed the initial project setup to `ManasT10-14/rag-ops-autopilot`. On 13 December 2026, local `main` and GitHub `main` were verified at commit `8738b83` (`Initial project setup`).
-**Last signed-off ticket** [D03 — DONE](#d03-sign-off--14-december-2026).
-**Last application test run** `NOT_RUN`. The latest Cloud pytest check collected zero tests (exit code 5).
-**Next action** Start [D04 — First tiny program and test](plans/WEEK_01.md#d04--day-4-first-tiny-program-and-test-11-dec-2026) when Manas selects it.
+**Last signed-off ticket** [D04 — DONE](#d04-sign-off--19-december-2026).
+**Last application test run** 19 December 2026, local Windows, `1 passed` (exit code 0).
+**Next action** Start [D05 — Design core data model](plans/WEEK_01.md#d05--day-5-design-core-data-model-12-dec-2026) when Manas selects it.
 
 ## Latest development checkpoint
 
-- **Resume point** [D03 — Set Codex context](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D04, start with the owner exercise and a read-only plan for the CLI smoke test.
-- **Implementation** The checkpoint contains portable environment setup and the reviewed D03 documentation, including the registry acceptance examples. The CLI, registry, application tests and evaluations are pending.
+- **Resume point** [D04 — First tiny program and test](ACTIVE_MILESTONE.md) is signed off. Once Manas selects D05, begin with the owner exercise and a read-only plan for the core data model.
+- **Implementation** The local package contains `ragops/__init__.py` with `status()`, `ragops/__main__.py` with the CLI entry point, and `tests/test_cli.py` with the behavioral smoke test. The registry acceptance examples remain in the milestone. Data model, registry and evaluations are pending.
+- **Verification (19 December 2026)** The focused CLI smoke test initially ran the package successfully and failed its output assertion (`''` vs `LOCAL PILOT\n`, exit 1). After implementation, the CLI printed `LOCAL PILOT` (exit 0), and the focused and full pytest runs each reported `1 passed` (exit 0). Manas independently ran the CLI and full suite and reported the expected output and `1 passed in 0.67s`.
 - **Verification (13–14 December 2026)** A fresh Windows clone installed the locked environment and reported Python 3.15.3 and pytest 9.2.0. `python -m pytest -q` collected zero tests (exit `5`). A local Git rehearsal recovered an unfinished checkpoint and rejected a divergent fast-forward. In Cloud Linux, `uv sync --locked --offline --check` verified the existing environment with no changes. Python reported 3.15.3 and pytest 9.2.0. `uv run --no-sync python -m pytest -q -p no:cacheprovider` collected zero tests (exit `5`).
-- **Decisions and ownership** The [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. Manas accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference), completed the D03 teach-back, and deferred his [learning log](LEARNING_LOG.md) entry.
-- **Git** The D03 handoff builds on `8bf7dfa` (`Set up portable RAGOps development`) on `codex/ragops-dev`. The GitHub branch tip containing this handoff is its published SHA. Confirm it before switching devices.
+- **Decisions and ownership** The [D01 product decisions](DECISIONS.md#d01--product-decisions-for-the-four-week-novacart-pilot) cover applicable refund answers, missing purchase dates and mandatory G1 gate evidence. Manas accepted [ADR-001](DECISIONS.md#adr-001--start-with-a-deterministic-local-reference) and completed the D03 and D04 teach-backs. He previously deferred his D03 [learning log](LEARNING_LOG.md) entry.
+- **Git** The D04 checkpoint builds on `a670125` (`docs: sign off RAGOps D03`) on `codex/ragops-dev`. The commit containing this record is the local D04 checkpoint. Publish it with Manas's authorization and confirm its SHA before switching devices.
 - **Open setup work** Verify Codespaces and hosted CI against the published checkpoint. See the [setup and handoff procedures](DEVELOPMENT.md).
 
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
-| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D03 signed off. Week 1 gate pending. |
+| W01 | 8–14 Dec 2026 | IN_PROGRESS | D01–D04 signed off. Week 1 gate pending. |
 | W02 | 15–21 Dec 2026 | NOT_STARTED | — |
 | W03 | 22–28 Dec 2026 | NOT_STARTED | — |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
@@ -44,6 +45,15 @@
 - **Verification** The milestone records all four registry acceptance examples. Application tests are `NOT_RUN`. The prior Cloud pytest command collected zero tests and exited with code 5. The Week 1 gate is pending.
 - **Learning log** Manas deferred his own entry to a later session.
 - **Next** When Manas selects D04, begin with the owner exercise and a read-only plan for the CLI smoke test.
+
+## D04 sign-off — 19 December 2026
+
+- **Status** DONE. Manas reported completing the scratch exercise, approved the test-first plan, reviewed the meaningful failing assertion and approved implementation. The scratch source was preserved outside the project suite.
+- **Deliverable** `ragops/__init__.py`, `ragops/__main__.py`, and `tests/test_cli.py`. The CLI prints `LOCAL PILOT` using the existing Python 3.15.3 and pytest 9.2.0 setup.
+- **Test-first evidence** `.\.venv\Scripts\python.exe -m pytest -q tests/test_cli.py` initially reported `1 failed` (exit 1) because the program exited successfully with empty stdout instead of the expected `LOCAL PILOT\n`. The reviewed assertion remained in place.
+- **Passing checks** `.\.venv\Scripts\python.exe -m ragops` printed `LOCAL PILOT` (exit 0). The focused test and `.\.venv\Scripts\python.exe -m pytest -q` each reported `1 passed` (exit 0). Manas independently obtained `LOCAL PILOT` and `1 passed in 0.67s`.
+- **Teach-back evidence** Manas explained that importing `ragops` defines the status function and that calling it returns `LOCAL PILOT`. He correctly identified the output assertion as the one that would fail if the status became `LIVE`.
+- **Next** D05, core data model. The Week 1 registry gate remains pending.
 
 ## Daily entry (copy one each day, 5 minutes)
 
