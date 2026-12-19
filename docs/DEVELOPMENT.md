@@ -99,6 +99,7 @@ If Cloud creates a separate branch, review its diff and test results and target 
 | Say to Codex | What happens |
 | --- | --- |
 | **Resume RAGOps development.** | Follow the start procedure and resume the exact outstanding learning or development activity. Apply the plan, test-first and implementation approval gates in `AGENTS.md`. |
+| **Sign off the day.** (or a clear equivalent) | Follow [the day sign-off procedure in AGENTS.md](../AGENTS.md#sign-off-the-day). Verify the current ticket and Manas's review, record the actual sign-off when eligible, make its scoped commit, and publish it to `origin/ragops-dev`. This command authorizes both the commit and the safe push. Verify the published SHA and report the commit and test results. |
 | **Prepare a development handoff.** | Follow the leaving procedure. Prepare notes and verification, request authorization when needed, and report the confirmed GitHub checkpoint after publishing. |
 | **Switch back to local development.** | Use the published Cloud/Codespaces checkpoint on the laptop. Check local work, fetch and fast-forward, refresh the environment if needed, and report the branch, SHA and next action. If speaking from the phone, prepare the handoff and use the same instruction in Local Codex to resume. |
 | **End today's RAGOps session.** | Run available checks, review the result and pending teach-back with Manas, record actual progress, and prepare an authorized handoff. A session ending leaves an unfinished ticket in its actual state. |
