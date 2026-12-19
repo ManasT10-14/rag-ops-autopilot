@@ -2,7 +2,7 @@ name: Verify development setup
 
 on:
   push:
-    branches: [main, codex/ragops-dev]
+    branches: [main, ragops-dev]
   pull_request:
     branches: [main]
 

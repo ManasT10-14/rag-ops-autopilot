@@ -18,7 +18,7 @@ Read the active ticket and necessary spec rows/files. Inspect the actual reposit
 
 ## Device switching
 
-On every new Local or Cloud Codex session, identify the branch and commit, inspect the working tree, and read `docs/ACTIVE_MILESTONE.md` plus the latest checkpoint in `docs/PROGRESS.md` before proposing work. Use `docs/DECISIONS.md`, the active day's plan and guide, and the owner's recorded learning as the task requires. GitHub's published development branch is the shared checkpoint across Local Codex, Codex Cloud and Codespaces.
+On every new Local or Cloud Codex session, identify the branch and commit, inspect the working tree, and read `docs/ACTIVE_MILESTONE.md` plus the latest checkpoint in `docs/PROGRESS.md` before proposing work. Use `docs/DECISIONS.md`, the active day's plan and guide, and the owner's recorded learning as the task requires. The published `ragops-dev` branch is the shared checkpoint across Local Codex, Codex Cloud and Codespaces. Use `main` for reviewed milestones. For checkouts created before the branch rename, follow the [existing-checkout migration](docs/DEVELOPMENT.md#existing-checkouts-after-the-branch-rename) before resuming.
 
 Use the procedures in [Development](docs/DEVELOPMENT.md#session-commands) when Manas says “Resume RAGOps development,” “Prepare a development handoff,” “Switch back to local development,” or “End today's RAGOps session.” Inspect before synchronizing, fast-forward only on a clean checkout, and report the branch and commit that the next environment can use. A handoff keeps ongoing work resumable. Manas still owns review, approvals, milestone sign-off, learning-log entries, and authorization to commit and push.
 
