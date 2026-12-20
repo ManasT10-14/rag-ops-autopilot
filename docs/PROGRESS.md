@@ -1,13 +1,14 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D07 — DONE](#d07-sign-off--20-december-2026). Week 1 gate met.
-**Last application test run** 20 December 2026, local Windows, `40 passed in 0.16s` (exit code 0) after the Week 1 merge and local fast-forward.
-**Next action** Select [D08 — Policy timeline by hand](plans/WEEK_02.md#d08--day-8-policy-timeline-by-hand-15-dec-2026) when Manas is ready for Week 2.
+**Last signed-off ticket** [D08 — DONE](#d08-sign-off--20-december-2026). Week 1 gate met; Week 2 gate pending D14.
+**Last application test run** 20 December 2026, local Windows, `40 passed in 0.27s` (exit code 0) at D08 sign-off.
+**Next action** Select [D09 — Eligibility resolver](plans/WEEK_02.md#d09--day-9-eligibility-resolver-16-dec-2026), complete the owner boundary exercise and review the test-first implementation plan.
 
 ## Latest development checkpoint
 
-- **Resume point** [D07 — Week 1 review](ACTIVE_MILESTONE.md) is signed off. The Week 1 acceptance gate is met. Once Manas selects D08, begin with his policy timeline and observation-cutoff owner exercise before proposing a resolver contract.
+- **Resume point** [D08 — Policy timeline by hand](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. Manas approved the visible truth table, the proposed pure resolver contract and the planned boundary tests. He confirmed creating two private owner checks. Once he selects D09, begin with the owner exercise and a read-only implementation plan before the separate test and implementation approvals. The Week 2 gate remains pending D14.
+- **D08 verification (20 December 2026)** Python 3.15.3 resolved to the project `.venv`. The existing application suite reported `40 passed in 0.27s` (exit 0). The independent date demonstration printed `True` and caught a `ValueError` for February 30. No application code, tests or dependencies changed. The [D08 sign-off](#d08-sign-off--20-december-2026) records the owner-reviewed design, guided corrections and open scope decisions. The pre-sign-off local and remote development tips matched at `0d008a0`.
 - **Week 1 merged milestone (20 December 2026)** Manas approved merging the reviewed development checkpoint `45f0f92` into `main` with a merge commit. The local preflight printed `LOCAL PILOT`, reported `12 passed` for the registry and `40 passed` for the full suite (all exit 0), and `uv sync --locked --check` required no environment changes. [PR CI](https://github.com/ManasT10-14/rag-ops-autopilot/actions/runs/50599852984) and [main CI](https://github.com/ManasT10-14/rag-ops-autopilot/actions/runs/50599980026) both passed 40 tests on Ubuntu. The merged tree exactly matches the reviewed D07 tree. `ragops-dev` was fast-forwarded to the merge commit and the local suite passed all 40 tests again before this documentation checkpoint. Week 2 development continues on `ragops-dev` when Manas selects D08.
 - **D07 verification (20 December 2026)** Python 3.15.3 resolved to the project `.venv`; the CLI printed `LOCAL PILOT` (exit 0). At sign-off the focused registry checks and full suite reported `12 passed in 0.10s` and `40 passed in 0.18s` (exit 0). Manas reported independent checks and registry counts `1, 1, 2, 3, 4`, completed the five-question teach-back, and authorized sign-off and publication. The read-only review found no essential defect in the supported registry operations. D07 changes documentation only. See the [D07 sign-off](#d07-sign-off--20-december-2026). The pre-sign-off local and remote development tips matched at `92d1552`.
 - **Implementation** The local package retains the D04 CLI and its smoke test, the D05 immutable `DocumentRevision` model and 27 model tests, and now includes `ragops/registry.py` with `RevisionRegistry` and 12 cases in `tests/test_registry.py`. The registry uses a revision ID lookup and ordered document histories, reuses the original observation on duplicate registration, and returns immutable history snapshots. The registry acceptance examples remain in the milestone. Persistence, policy eligibility, retrieval and evaluations are pending.
@@ -25,7 +26,7 @@
 | Week | Planned dates | Actual state | Evidence / blockers |
 |---|---|---|---|
 | W01 | 8–14 Dec 2026 | DONE | D01–D07 signed off. Week 1 gate met on 20 Dec 2026; CLI exit 0, 40 tests passed, owner review completed. |
-| W02 | 15–21 Dec 2026 | NOT_STARTED | — |
+| W02 | 15–21 Dec 2026 | IN_PROGRESS | D08 signed off on 20 Dec 2026; truth table and resolver design reviewed, Week 2 gate pending D14. |
 | W03 | 22–28 Dec 2026 | NOT_STARTED | — |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
 
@@ -92,6 +93,36 @@
 - **Ownership and reflection** Manas completed five teach-back questions, including corrections on explicitly declared supersession and immutable history snapshots. He explained original observation preservation, distinct document identities despite identical bytes, and why correct registration alone cannot establish refund-answer correctness. His stated learning weakness is persistence and his questions concerned append-only history and preserving the registry interface when storage changes. The separate [learning log](LEARNING_LOG.md) remains owner-written; his reflection was supplied in chat.
 - **Verified scope** B04–B06, the B09–B10 model date contract, and narrow registry portions of S02–S04. The gate verifies local CLI/tests, idempotent registration, historical evidence, distinct logical identities and immutable returned snapshots. The pilot stores records in process memory; records disappear on restart. Temporal/scope eligibility, retrieval, evaluation, section diffs, indexing, persistence and external integration remain pending.
 - **Next** D08, policy timeline by hand. Select the next ticket separately. Reconcile the owner's PostgreSQL/Docker preference with the existing SQLite plan at D10 before approving persistence work.
+
+## D08 sign-off — 20 December 2026
+
+- **Status** DONE. Manas approved the corrected NovaCart truth table, rules and proposed D09 resolver contract/test cases. He confirmed completing the Python date exercise and creating two private owner checks; those cases and their expected labels stay with him. D08 is a manual design and learning ticket.
+- **Owner exercise and teach-back** Manas initially selected R1 for Q1 and Q3, R2 for Q2, and abstention for Q5. He initially selected F1 for Q9, then corrected the answer to R2 after checking F1's future effective start. He correctly identified conflicting equal-authority policies with no declared supersession as `UNRESOLVED`. In the final teach-back he needed guided practice separating effective time from observation cutoff; he then correctly explained that the October 31 evaluation selects R1 because R2 was still unknown. The approved rule for unsupported scope is `UNKNOWN`. Manas confirmed the date exercise and design approval in chat.
+
+### Reviewed visible truth table
+
+All standard cases use the authorized global NovaCart fixture in [SHARED_EXAMPLE.md](plans/SHARED_EXAMPLE.md). F1 is included for Q9. These are manual expected outcomes for development and evaluation. Q4 is included from the shared fixture for the D09 boundary tests; Q10 illustrates the reviewed conflicting-policy control.
+
+| Case | Purchase date | Knowledge cutoff | Scope | Expected fact / revision or status |
+| --- | --- | --- | --- | --- |
+| Q1 | 2026-11-09 | 2026-11-12 | global | 30 days, R1 |
+| Q2 | 2026-11-10 | 2026-11-12 | global | 14 days, R2 |
+| Q3 | 2026-11-11 | 2026-10-31 | global | 30 days, R1 as known then |
+| Q4 | 2026-11-11 | 2026-11-12 | global | 14 days, R2 |
+| Q5 | missing | 2026-11-12 | global | `UNKNOWN`, ask for purchase date |
+| Q9 | 2026-12-01 | 2026-11-25 | global | 14 days, R2; F1 starts 2027-01-01 |
+| Q10 (conflict control) | 2026-11-11 | 2026-11-12 | global | `UNRESOLVED` when authorized, equally authoritative R1/R2 overlap without declared supersession |
+
+### Owner-approved resolver design for D09 planning
+
+- **Inputs** An immutable history for a logical document from `RevisionRegistry`, an explicit purchase date, an explicit knowledge cutoff (`known_at`) and query scope. Use the existing `DocumentRevision` validity, observation, authorization, scope, authority and supersession metadata. The function is pure and deterministic and leaves the revision history intact.
+- **Eligibility rules** Require necessary query context and authorized, applicable scope. A revision must have `observed_at <= known_at` and a known `valid_from <= purchase_date` with an open end or `purchase_date < valid_to`. Use inclusive starts and exclusive ends. An unknown effective start must surface uncertainty; `valid_to=None` means open-ended. Apply explicitly declared supersession only when the superseding revision is known, authorized and applicable to the relevant cohort. Preserve historical revisions. Unsupported or absent scope and missing purchase dates require clarification or `UNKNOWN`; the D01 missing-date clarification remains the agreed user-facing behavior. Do not infer precedence from observation or execution dates.
+- **Outputs** `ELIGIBLE` with applicable revision identity/evidence, `UNKNOWN` with the reason for insufficient context or evidence, or `UNRESOLVED` when competing applicable rules lack declared precedence. The eligibility status concerns source evidence, distinct from the later answer evaluation and release gate.
+- **Planned D09 checks** Verify Q1/Q2/Q4 before/on/after the November 10 effective boundary, Q3 with the October 31 cutoff, Q5 with missing purchase date, Q9 with observed future-effective F1, Q10 unresolved overlap, unsupported scope, unknown effective start and the exclusive end boundary. Check the observation boundary before/on the recorded observation date and verify that unauthorized revisions are excluded as part of the eligibility rules. Keep these as expected outcomes until the test-first workflow executes them. Explicit regional override, advanced authority ranking, cross-document conflict resolution and retroactive correction handling beyond the basic date contract remain open for separately reviewed scope.
+- **Python verification** Manas predicted `True` for the comparison of `date.fromisoformat("2026-11-09")` and `date.fromisoformat("2026-11-10")` using `<`, and an error for `date.fromisoformat("2026-02-30")`, then confirmed completing the exercise. Codex independently repeated it through an inline PowerShell here-string piped into `.\.venv\Scripts\python.exe -`; the output was `True` and `ValueError: day 30 must be in range 1..28 for month 2 in year 2026` (exit 0 after catching the expected exception). The project interpreter reported Python 3.15.3.
+- **Application verification** `.\.venv\Scripts\python.exe -m pytest -q` reported `40 passed in 0.27s` (exit 0). The existing CLI, model and registry suite is still passing. New resolver acceptance tests and implementation are pending D09. No new failing acceptance test was needed for this manual design ticket.
+- **Lesson and scope** Valid time answers which purchase cohort the policy covers; observation cutoff answers what was known, independent of execution time. With the same November 10 purchase, the October 31 cutoff permits R1 and the November 12 cutoff permits R2 under the fixture's declared supersession. This is a legitimate change in known evidence across cutoffs. The manual design covers aspects of B09–B17, C02/C04, S11/S13/S14/S16/S18 and the S15 conflict control; it establishes no new implemented feature or automation. The [learning log](LEARNING_LOG.md) remains owner-written.
+- **Next** D09, eligibility resolver. Select the next ticket separately. Begin with the owner exercise, review a focused test-first plan, obtain approval, and implement the smallest supported global eligibility contract. The Week 2 gate remains pending D14. Reconcile the persistence choice at D10.
 
 ## Daily entry (copy one each day, 5 minutes)
 
