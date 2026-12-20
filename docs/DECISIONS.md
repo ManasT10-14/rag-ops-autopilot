@@ -41,6 +41,18 @@ Freeze the mandatory test set before candidate evaluation. A candidate's results
 - Relevant tests / spec IDs: `tests/test_models.py`; B04–B06, B09–B10, model prerequisites of S02–S04.
 - Accepted by / date: Manas, 19 December 2026, following review of the model contract and test-first results.
 
+## ADR-003 — SQLite persistence with a portable registry contract
+
+- Status: ACCEPTED, 20 December 2026.
+- Problem: Preserve immutable NovaCart revision history across restarts while keeping the four-week pilot reproducible on the laptop, Codespaces and Codex Cloud.
+- Options: Standard-library SQLite, PostgreSQL with a local pgvector-enabled Docker image and a Python driver, or the existing in-memory registry with restart persistence deferred.
+- Decision: Use file-backed SQLite for D10, keeping the in-memory registry available. A separate storage implementation will expose the existing `register`, `get`, `history` and `len` behavior, with explicit connection closing. Persist all revision fields, including the original observation, stable IDs, hashes and ordered supersession references. Use a document primary key, a revision-to-document foreign key, a unique revision ID and an independent registration-order key. Bind SQL parameters and commit each registration atomically.
+- Why: SQLite 3.53.4 is available through the existing Python 3.15.3 environment. PostgreSQL and Docker clients are installed locally, but the Docker engine was unreachable and Psycopg was absent during the read-only check. SQLite supports the current relational requirements without an additional dependency or service.
+- Migration condition: Manas approved SQLite on the condition that a later PostgreSQL migration is straightforward, with a one-day engineering target once the database environment and driver are ready. Keep storage-specific SQL and connection handling in the persistence module, preserve the database-independent model and resolver, and use shared registry behavior tests that can be run against a future backend by replacing the storage fixture. A migration must preserve all revision values, IDs, hashes, original observations, document relationships and registration order. Verify row counts and the same registry and resolver contract against the migrated data. The one-day target is an estimate for a small schema and needs reassessment as future storage features grow. PostgreSQL migration and its duration are unverified.
+- Trade-off: Each environment recreates its local synthetic database from repository fixtures. PostgreSQL/pgvector remains the intended option to revisit when an approved requirement justifies a database service or vector search.
+- Relevant tests / spec IDs: `tests/test_persistence.py`, `tests/test_registry.py`, `tests/test_resolver.py`; B04–B06, S02–S04 and preparation for B20.
+- Accepted by / date: Manas, 20 December 2026, after the database comparison and owner exercise.
+
 ## ADR template (copy only when you need a decision)
 
 - ID and title:
@@ -53,4 +65,4 @@ Freeze the mandatory test set before candidate evaluation. A candidate's results
 - Relevant tests / spec IDs:
 - Accepted by / date:
 
-Suggested future decisions (not yet accepted): D10 persistence or in-memory fallback; D18 selection budget; D25 gate rules. Fill them only after you actually understand the options.
+Suggested future decisions (not yet accepted): D18 selection budget; D25 gate rules. Fill them only after you actually understand the options.
