@@ -19,9 +19,62 @@ On Windows, run these in the VS Code PowerShell terminal. For any new laptop wit
 | Application | `uv run --locked python -m ragops` for the [D04](plans/WEEK_01.md#d04--day-4-first-tiny-program-and-test-11-dec-2026) status CLI. |
 | Unit tests | Linux `uv run --locked python -m pytest -q`. Windows `./.venv/Scripts/python.exe -m pytest -q` after sync. Add the actual path for a focused check. The D04 smoke test is available. Pytest exit `5` means zero tests collected. |
 | Integration tests and evaluations | Pending. Run only the commands documented by the tickets that add them, and report `NOT_RUN` until they exist. |
-| Fixtures and databases | [Shared NovaCart example](plans/SHARED_EXAMPLE.md) is human-readable fixture data. The app has no data initialization, database, vector store or service yet. As tickets add them, generate state from tracked synthetic inputs and documented commands. Use temporary test files and `artifacts/local/` for generated local state. |
+| Fixtures and databases | [Shared NovaCart example](plans/SHARED_EXAMPLE.md) is human-readable fixture data. D10 adds optional file-backed SQLite revision history using the Python standard library. Generate local state from synthetic inputs using the procedure below. Use temporary test files and `artifacts/local/` for generated local state. |
 
 The GitHub Actions job verifies locked setup and runs `pytest` when the planned `tests/` directory exists. A successful setup shows that Python and pytest work. Milestone acceptance still requires application evidence and owner sign-off.
+
+## Local revision storage (D10)
+
+`ragops.sqlite_registry.SQLiteRevisionRegistry(path)` initializes the `documents` and `revisions` tables in a caller-selected SQLite file. Each successful `register` commits the document and revision together. Explicitly call `close()` or use `contextlib.closing` when finished and reopen the same path to retrieve history. The existing `RevisionRegistry()` is available for in-memory experiments. Neither registry requires a new Python dependency or database credentials. See [ADR-003](DECISIONS.md#adr-003--sqlite-persistence-with-a-portable-registry-contract).
+
+The persistence tests create independent temporary database files. On any development device run the normal locked setup and then the D10 checks from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_persistence.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+```sh
+uv run --locked python -m pytest -q tests/test_persistence.py
+uv run --locked python -m pytest -q
+```
+
+For an independent close/reopen exercise, run this synthetic example from the repository root using the project interpreter. `TemporaryDirectory` isolates the data from every existing database. If you save the snippet in an ignored scratch file such as `scratch_deck/d10_demo.py`, run `Get-Content -Raw -LiteralPath 'scratch_deck/d10_demo.py' | .\.venv\Scripts\python.exe -` in PowerShell or `uv run --locked python - < scratch_deck/d10_demo.py` in Linux.
+
+```python
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ragops.models import DocumentRevision
+from ragops.sqlite_registry import SQLiteRevisionRegistry
+
+r1 = DocumentRevision(
+    doc_id="refund-policy", text="Refund 30 days; warranty 12 months",
+    valid_from="2026-01-01", valid_to=None, observed_at="2026-01-01",
+    scope="global", source_id="novacart-policy", owner="NovaCart",
+    authority="official-policy", authorized=True,
+)
+r2 = replace(r1, text="Refund 14 days; warranty 12 months",
+             valid_from="2026-11-10", observed_at="2026-11-01",
+             supersedes=(r1.revision_id,))
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "pilot.sqlite3"
+    with closing(SQLiteRevisionRegistry(path)) as registry:
+        registry.register(r1)
+        registry.register(replace(r1, observed_at="2026-11-12"))
+        registry.register(r2)
+    with closing(SQLiteRevisionRegistry(path)) as registry:
+        print(len(registry))
+        print(registry.history("refund-policy") == (r1, r2))
+        print(registry.register(replace(r1, observed_at="2026-11-12")).observed_at)
+```
+
+For a longer local synthetic experiment, create the parent directory under ignored `artifacts/local/` and choose a separate `.sqlite3` file there. Database files and sidecars are ignored by Git. Phone, laptop and cloud checkouts recreate their own synthetic data from tracked fixtures and tests. Git synchronizes code and documented inputs. Frozen experiment manifests are scheduled for D13. The registry's public operations append/read revisions; arbitrary raw SQL editing is outside its supported operation contract.
+
+Future PostgreSQL work can implement the same registry operations using a PostgreSQL-native connection and schema. Transfer the document and revision records without changing their field values, IDs, hashes, supersession order, original observations or registration-order keys. Ensure that new registration-order keys follow the existing values after import. Rerun the public behavior and resolver checks with the new storage fixture, and adapt the database-specific rollback and corruption checks to the new backend. The migration and its duration remain unverified.
 
 ## One reusable Codespace
 
