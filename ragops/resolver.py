@@ -7,6 +7,12 @@ from ragops.models import DocumentRevision, _parse_date
 
 
 @dataclass(frozen=True, slots=True)
+class RevisionExclusion:
+    revision_id: str
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class EligibilityResult:
     status: str
     revision: DocumentRevision | None
@@ -18,8 +24,14 @@ def resolve_eligibility(
     purchase_date: str | None,
     known_at: str | None,
     scope: str | None,
+    *,
+    exclusions: list[RevisionExclusion] | None = None,
 ) -> EligibilityResult:
-    """Resolve eligible evidence for an explicit query context."""
+    """Resolve one history, optionally recording exclusions as they happen."""
+    def exclude(revision: DocumentRevision, reason: str) -> None:
+        if exclusions is not None:
+            exclusions.append(RevisionExclusion(revision.revision_id, reason))
+
     if purchase_date is None:
         return EligibilityResult("UNKNOWN", None, "The purchase date is missing.")
     if known_at is None:
@@ -37,11 +49,17 @@ def resolve_eligibility(
 
     applicable: list[DocumentRevision] = []
     for revision in history:
-        if not revision.authorized or revision.scope != scope:
+        if not revision.authorized:
+            exclude(revision, "Unauthorized revision.")
+            continue
+        if revision.scope != scope:
+            exclude(revision, "Outside the requested scope.")
             continue
         if date.fromisoformat(revision.observed_at) > cutoff:
+            exclude(revision, "Observed after the knowledge cutoff.")
             continue
         if revision.valid_to is not None and target_date >= date.fromisoformat(revision.valid_to):
+            exclude(revision, "Expired by the purchase date.")
             continue
         if revision.valid_from is None:
             return EligibilityResult(
@@ -49,6 +67,8 @@ def resolve_eligibility(
             )
         if date.fromisoformat(revision.valid_from) <= target_date:
             applicable.append(revision)
+        else:
+            exclude(revision, "Not yet effective on the purchase date.")
 
     if not applicable:
         return EligibilityResult(
@@ -60,7 +80,12 @@ def resolve_eligibility(
     for revision in applicable:
         superseded_ids.update(revision.supersedes)
 
-    remaining = [revision for revision in applicable if revision.revision_id not in superseded_ids]
+    remaining = []
+    for revision in applicable:
+        if revision.revision_id in superseded_ids:
+            exclude(revision, "Superseded by an applicable revision.")
+        else:
+            remaining.append(revision)
     if len(remaining) != 1:
         return EligibilityResult(
             "UNRESOLVED", None, "Declared supersession does not establish a unique applicable revision."

@@ -1,13 +1,14 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D14 — DONE](#d14-sign-off--22-december-2026). Week 1 and Week 2 gates met.
-**Last application test run** 22 December 2026, local Windows, `190 passed in 0.73s` (exit code 0) at D14 sign-off.
-**Next action** Select [D15 — Record structured traces](plans/WEEK_03.md#d15--day-15-record-structured-traces-22-dec-2026) separately. Begin with the owner trace exercise and a focused plan for approval. Week 2 is ready for a separately approved reviewed milestone merge into `main`.
+**Last signed-off ticket** [D15 — DONE](#d15-sign-off--25-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
+**Last application test run** 25 December 2026, local Windows, `199 passed in 0.84s` (exit code 0) at D15 sign-off.
+**Next action** Select [D16 — Compare document sections](plans/WEEK_03.md#d16--day-16-compare-document-sections-23-dec-2026) separately. Begin with the owner's R1/R2 section predictions and a focused test-first plan for approval. The reviewed Week 2 merge into `main` needs separate approval.
 
 ## Latest development checkpoint
 
-- **Resume point** [D14 — Week 2 review](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. Manas completed the owner trace, boundary exercise, independent case and teach-back, reviewed the audit and requested sign-off. The Week 2 correctness gate is met with the documented synthetic scope. Select D15 separately. Week 2 merge into `main` needs separate approval.
+- **Resume point** [D15 — Record structured traces](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. The local trace links observed eligibility, ranking and citation to a frozen snapshot and runtime version. D16 awaits separate selection. The Week 3 gate is pending D21.
+- **D15 verification (25 December 2026)** Trace checks 9 passed, resolver/retrieval/comparison checks 92 passed, full suite 199 passed (all exit 0). Manas confirmed the independent Q2 replay matched his prediction and completed teach-back. See [D15 sign-off](#d15-sign-off--25-december-2026) for the sampled runs, failures and limits.
 - **D14 verification (22 December 2026)** Python 3.15.3. CLI printed `LOCAL PILOT`. The focused Week 2 checks and full suite returned `150 passed in 0.82s` and `190 passed in 1.03s`, respectively. Sign-off reruns returned `150 passed in 0.62s` and `190 passed in 0.73s` (all exit 0). The public-API demonstration exited 0, reproduced all D13 pinned snapshot/gold/manifest identities, eight replay results and the SQLite histories. Nine visible outcomes passed, with six failing and four uncertain direct evaluation controls. Paired comparisons returned one legitimate change, three unchanged passes, two harmful regression controls and four inconclusive controls. No confirmed blocking defect was observed. See the [D14 sign-off](#d14-sign-off--22-december-2026). Pre-sign-off local and published tips matched at `0c5b0be084752c5adec1fbd11250a9501738efc5`.
 - **D13 sign-off verification (22 December 2026)** Python 3.15.3. `.\.venv\Scripts\python.exe -m pytest -q tests/test_comparison.py --tb=short` reported `42 passed in 0.24s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `190 passed in 0.98s` (both exit 0). The D13 test SHA-256 matches the test-first file, `8D5DE6DB25416B315501B3DEFFF7B45277927FEF8C7115585B264EB17A0D7457`. Pre-sign-off local and remote development tips matched at `4d617c3993c06e717b5a89406c7a360a5d6088aa`. See the [D13 sign-off](#d13-sign-off--22-december-2026).
 - **D13 comparison evidence** The test-first focused suite reported `40 failed, 2 passed in 0.92s` (exit 1), and full suite `40 failed, 150 passed in 0.97s` (exit 1). The unchanged focused and full suites then reported `42 passed in 0.27s` and `190 passed in 0.80s` (exit 0). A public-API demonstration returned eight PASS outcomes in four verified pairs, classified as one legitimate change and three unchanged passes. Six isolated controls produced two harmful regressions and four inconclusive comparisons. K0 and K1 replays remained identical after appending F1 to the live registry. Exact snapshot, gold and manifest IDs are recorded below. The owner sign-off follows the replay checklist, with separate owner terminal results not supplied.
@@ -38,7 +39,7 @@
 |---|---|---|---|
 | W01 | 8–14 Dec 2026 | DONE | D01–D07 signed off. Week 1 gate met on 20 Dec 2026; CLI exit 0, 40 tests passed, owner review completed. |
 | W02 | 15–21 Dec 2026 | DONE | D08–D14 signed off on 22 Dec 2026. Week 2 gate met: 150 focused and 190 full-suite tests passed, nine visible PASS, deliberate harmful and benign controls, reproduced frozen identities and durable revision history, owner review completed. Reviewed milestone merge awaits separate approval. |
-| W03 | 22–28 Dec 2026 | NOT_STARTED | — |
+| W03 | 22–28 Dec 2026 | IN_PROGRESS | D15 signed off on 25 December 2026. Local answered, clarification, abstention and interrupted traces verified. Week 3 gate pending D21. |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
 
 ## D01 sign-off — 13 December 2026
@@ -354,6 +355,36 @@ Healthy replay run counts were eight PASS out of eight verified runs. Healthy co
 - **Limitations** The caller supplies complete histories, and the deterministic answerer supports narrow duration-clause vocabulary and global scope. The evaluator and retrieval share resolver and passage assumptions. Gold is independently reviewed for the visible synthetic tests, and runtime receives query context and histories only. No private holdout metrics or real external RAG performance were supplied. The revision registry is durable in SQLite. Snapshot and manifest objects remain in memory, with verified reconstruction from original members/order and exact reviewed cases. Source hashes pin the local reference/evaluator implementation and full environment replay is deferred. The gate supports proceeding to Week 3 trace and impact work within the pilot. PostgreSQL migration, full monitoring, optimization, automatic repairs and actual promotion remain backlog.
 - **Owner review** Manas correctly traced Q2 applicability, scores, answer and evidence and explained eligibility versus ranking failure. He predicted Q1/Q2/Q3 correctly. His Q5 abstention prediction was refined to the required exact clarification. He reported running a separate owner case, with private inputs, outputs and counts kept outside the chat. In teach-back he correctly stated that a correct answer with stale citation fails and unchanged warranty with a new valid citation is `UNCHANGED_PASS`. His first answer used validity terminology for the historical cutoff and the review clarified that R2 is effective on November 11 but is excluded because its November 1 observation follows October 31. His earlier correct Q3 trace established the cutoff behavior. He authorized sign-off after the audit. The owner-written [learning log](LEARNING_LOG.md) remains for his own reflection.
 - **Next** D15, record structured traces, selected separately. Obtain a plan approval before implementing. Week 2 is eligible for a separately authorized reviewed milestone merge into `main`.
+
+## D15 sign-off — 25 December 2026
+
+- **Status** DONE. Manas approved the plan, reviewed the failing checks, approved implementation and confirmed his independent Q2 run matched the predicted exclusion, scores and citation. He explained the historical cutoff and the observed empty ranking. Review clarified that an interrupted trace with no result leaves the exact interruption point unknown. The [learning log](LEARNING_LOG.md) remains owner-written.
+- **Scope** Local synthetic instrumentation for portions of A05/A06, C19, G02 and J18. [trace_query](../ragops/traces.py) runs retrieval once with a request-local collector. It records a unique run ID, supplied query ID, query digest, snapshot, reference version, dates and scope. [resolve_eligibility](../ragops/resolver.py) records exclusions at the actual checks. [answer_query](../ragops/retrieval.py) captures completed document decisions and the ranked tuple, then returns the ordinary result with its reason and citation. QueryTrace.to_json() renders these observations and shows the candidates once. The trace is in memory and uses synthetic evidence. There is no external telemetry, inferred latency, model usage, root-cause diagnosis or production integration.
+- **Test-first evidence** The initial [trace suite](../tests/test_traces.py) ran against the real answerer behind a minimal request wrapper. The focused run returned 5 failed and 4 passed (exit 1). Missing eligibility, unrecorded abstention candidates, empty versus skipped ranking, absent run identity and an uncaught passage-reader failure exposed the gaps. Regression checks passed 92 cases (exit 0). The initial full run returned 5 failed and 194 passed (exit 1). After implementation, the same checks passed 9, 92 and 199 cases respectively (exit 0).
+
+### D15 sign-off checks
+
+Windows, repository root, project Python 3.15.3. All three sign-off reruns exited 0.
+
+| Command | Observed result |
+| --- | --- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_traces.py` | 9 passed in 0.06s |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_resolver.py tests/test_retrieval.py tests/test_comparison.py` | 92 passed in 0.40s |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 199 passed in 0.84s |
+
+### D15 runtime evidence
+
+An inline demonstration piped to `.\.venv\Scripts\python.exe -B -` produced these JSON observations (exit 0). All three global requests used K1 `d363c3fb74bf38fbeeeb426b9730d22191f4fd71f3bfeed3fde6197192942e4f` with knowledge cutoff 2026-11-12. Each traced result equaled the ordinary AnswerResult, including candidate order and scores. Neither the evaluator nor the comparison module was loaded during this demonstration.
+
+| Query | Observed run ID | Purchase date | Eligibility and ranking | Actual response |
+| --- | --- | --- | --- | --- |
+| Q2 | `6abb2479-06a0-401b-b2df-09b32eb28b16` | 2026-11-10 | R1 superseded, R2 eligible. Refund score 1, warranty score 0. | ANSWERED, `Refund 14 days`, novacart-policy, R2 passage 0. |
+| Q5 | `50ebd08f-dc72-440f-b3af-4ea46bcf4d22` | Missing | Eligibility and ranking both null. | CLARIFY, “Could you provide your purchase date so I can determine which refund policy applies to your order?” No citation. |
+| Q8 | `4cc13e50-a818-41fb-afeb-074a8c9b05c1` | 2026-11-11 | R2 eligible. Two candidates scored 0. | ABSTAIN, Insufficient unambiguous supporting evidence. No answer or citation. |
+
+- **Observed stages** A completed ranking of blank passages yielded an empty list. A controlled passage-reader exception yielded `INFRA_ERROR` with `RuntimeError`, retaining the completed R2 decision while ranking and result remained absent. Q1 and Q3 both returned R1. Q1 excluded R2 because it was not yet effective, Q3 because it was observed after the knowledge cutoff.
+- **Reproducibility** [versions.py](../ragops/versions.py) supplies the shared reference digest `96d9f201633618d641215d7d3b5f1dc17a2870e59aaf55124592fe3fcd841f74` to traces and [comparison.py](../ragops/comparison.py). The [D13 pinned records](#actual-frozen-knowledge-and-run-identities) retain their original versions. Reconstructing the historical Q4 manifest reproduced its recorded ID and replay rejected the incompatible reference version. With a fresh manifest, Q4 passed against the same snapshot and reviewed gold. The original R1 and R2 observation dates remain 2026-01-01 and 2026-11-01. Manifests and evaluator labels stay outside trace capture.
+- **Next** Select D16 separately to compare document sections. The Week 3 gate remains pending D21.
 
 ## Daily entry (copy one each day, 5 minutes)
 

@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ragops.models import DocumentRevision
-from ragops.resolver import resolve_eligibility
+from ragops.resolver import RevisionExclusion, resolve_eligibility
 
 
 # The pilot supports a small vocabulary of unambiguous duration questions.
@@ -58,6 +58,23 @@ class AnswerResult:
     candidates: tuple[Candidate, ...] = ()
 
 
+@dataclass(frozen=True, slots=True)
+class DocumentDecision:
+    doc_id: str
+    status: str
+    revision_id: str | None
+    reason: str
+    exclusions: tuple[RevisionExclusion, ...]
+
+
+@dataclass(slots=True)
+class RetrievalObservations:
+    """One request's completed document decisions and ranking, when observed."""
+
+    eligibility: list[DocumentDecision] | None = None
+    ranking: tuple[Candidate, ...] | None = None
+
+
 def _tokens(text: str) -> list[str]:
     return re.findall(r"[^\W_]+", text.casefold())
 
@@ -77,12 +94,18 @@ def answer_query(
     purchase_date: str | None,
     known_at: str | None,
     scope: str | None,
+    *,
+    observations: RetrievalObservations | None = None,
 ) -> AnswerResult:
     """Quote a supported eligible policy clause, or return explicit uncertainty.
 
     The caller supplies complete histories for the relevant logical documents.
     Supported synthetic documents contain standalone semicolon/newline clauses.
     """
+    if observations is not None:
+        # A clarification can return before either stage is reached.
+        observations.eligibility = None
+        observations.ranking = None
     query_words = _tokens(query)
     topic = _QUERY_TOPICS.get(" ".join(query_words))
     if purchase_date is None and topic in ("refund", "gift-card refund"):
@@ -95,13 +118,26 @@ def answer_query(
     # Resolve an empty history to reuse the resolver's context validation and
     # distinguish ordinary absence of eligible evidence from policy uncertainty.
     absence = resolve_eligibility((), purchase_date, known_at, scope)
+    if observations is not None:
+        observations.eligibility = []
     eligible: list[DocumentRevision] = []
     for doc_id, history in sorted(histories.items()):
         if any(revision.doc_id != doc_id for revision in history):
             return AnswerResult(
                 "ABSTAIN", None, "A document history contains unrelated document IDs."
             )
-        resolution = resolve_eligibility(history, purchase_date, known_at, scope)
+        if observations is None:
+            resolution = resolve_eligibility(history, purchase_date, known_at, scope)
+        else:
+            exclusions: list[RevisionExclusion] = []
+            resolution = resolve_eligibility(
+                history, purchase_date, known_at, scope, exclusions=exclusions,
+            )
+            observations.eligibility.append(DocumentDecision(
+                doc_id, resolution.status,
+                resolution.revision.revision_id if resolution.revision is not None else None,
+                resolution.reason, tuple(exclusions),
+            ))
         if resolution.status == "ELIGIBLE" and resolution.revision is not None:
             eligible.append(resolution.revision)
         elif resolution != absence:
@@ -147,6 +183,8 @@ def answer_query(
             candidate.evidence.passage_index,
         ),
     ))
+    if observations is not None:
+        observations.ranking = ranked
     if len(set(supported.values())) > 1:
         return AnswerResult(
             "ABSTAIN", None, "Eligible passages contain conflicting durations.", candidates=ranked

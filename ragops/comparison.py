@@ -2,22 +2,14 @@
 
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from pathlib import Path
 
 from ragops.evaluator import EvaluationCase, EvaluationResult, _normalize_fact, evaluate_case
 from ragops.retrieval import AnswerResult, answer_query
 from ragops.snapshots import KnowledgeSnapshot, _canonical_digest
+from ragops.versions import REFERENCE_VERSION, source_version
 
 
-def _source_version(*filenames: str) -> str:
-    # Text mode normalizes platform line endings in this local source checkout.
-    directory = Path(__file__).parent
-    sources = {name: (directory / name).read_text(encoding="utf-8") for name in filenames}
-    return _canonical_digest(sources)
-
-
-REFERENCE_VERSION = _source_version("models.py", "resolver.py", "retrieval.py")
-EVALUATOR_VERSION = _source_version("evaluator.py")
+EVALUATOR_VERSION = source_version("evaluator.py")
 
 
 @dataclass(frozen=True, slots=True)
