@@ -1,13 +1,13 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D16 — DONE](#d16-sign-off--26-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
-**Last application test run** 26 December 2026, local Windows, `211 passed in 1.02s` (exit code 0) at D16 sign-off.
-**Next action** Select [D17 — Select by past lineage](plans/WEEK_03.md#d17--day-17-select-by-past-lineage-24-dec-2026) separately with “Update RAGOps milestone”.
+**Last signed-off ticket** [D17 — DONE](#d17-sign-off--26-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
+**Last application test run** 26 December 2026, local Windows, `221 passed in 1.02s` (exit code 0) at D17 sign-off.
+**Next action** Select [D18 — Add bounded hybrid signal](plans/WEEK_03.md#d18--day-18-add-bounded-hybrid-signal-25-dec-2026) separately with “Update RAGOps milestone”.
 
 ## Latest development checkpoint
 
-- **Resume point** [D16 — Compare document sections](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D17 awaits separate selection. The Week 3 gate is pending D21.
+- **Resume point** [D17 — Select by past lineage](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D18 awaits separate selection. The Week 3 gate is pending D21.
 - **D16 verification (26 December 2026)** Section tests 12 passed, model/registry/trace checks 48 passed, full suite 211 passed (all exit 0). The owner confirmed the refund-only change and preserved R1. See [D16 sign-off](#d16-sign-off--26-december-2026).
 - **D15 verification (25 December 2026)** Trace checks 9 passed, resolver/retrieval/comparison checks 92 passed, full suite 199 passed (all exit 0). Manas confirmed the independent Q2 replay matched his prediction and completed teach-back. See [D15 sign-off](#d15-sign-off--25-december-2026) for the sampled runs, failures and limits.
 - **D14 verification (22 December 2026)** Python 3.15.3. CLI printed `LOCAL PILOT`. The focused Week 2 checks and full suite returned `150 passed in 0.82s` and `190 passed in 1.03s`, respectively. Sign-off reruns returned `150 passed in 0.62s` and `190 passed in 0.73s` (all exit 0). The public-API demonstration exited 0, reproduced all D13 pinned snapshot/gold/manifest identities, eight replay results and the SQLite histories. Nine visible outcomes passed, with six failing and four uncertain direct evaluation controls. Paired comparisons returned one legitimate change, three unchanged passes, two harmful regression controls and four inconclusive controls. No confirmed blocking defect was observed. See the [D14 sign-off](#d14-sign-off--22-december-2026). Pre-sign-off local and published tips matched at `0c5b0be084752c5adec1fbd11250a9501738efc5`.
@@ -411,6 +411,30 @@ R1 `c4a1fab6825a295f3f29b6769e564a82f3ebf8b4efff2479109ca848862af1de` → R2 `ef
 Repeat output matched and registry history stayed intact. R2 against itself gave two unchanged clauses. Controls covered addition, removal with retained old evidence, reorder, heading edit, UNKNOWN for incomplete or conflicting keys, and rejection of a separate gift-card document. Exact UTF-8 hashing trims outer passage whitespace. Key assignments require human review. A unique but incorrectly assigned key can mislead the comparison.
 
 **Next** Select D17 separately for past-lineage selection. Week 3 remains pending D21.
+
+## D17 sign-off — 26 December 2026
+
+**DONE.** The owner confirmed independent review, explained why a warranty edit selects Q2 through retrieval alone, described the G1 coverage gap and authorized sign-off. [Selector](../ragops/lineage.py) and [acceptance tests](../tests/test_lineage.py) cover observed document, section and citation links, affected test IDs and reasons (D01–D03, D08, D18 and the selection portion of S02).
+
+### D17 sign-off checks
+
+The test-only baseline missed T1 and T3 for a refund edit (8 failed, 2 passed focused, exit 1). The first implementation run had 9 passes and one failure because the Q8 fixture also removed warranty. Preserving the unchanged warranty isolated the intended refund edit and kept the one-reason assertion.
+
+| Windows command | Result | Exit |
+| --- | --- | --- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_lineage.py` | 10 passed in 0.09s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_traces.py tests/test_sections.py` | 21 passed in 0.14s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 221 passed in 1.02s | 0 |
+
+### D17 selection evidence
+
+An inline fixture replay on local Python 3.15.3 exited 0. The teaching rankings selected T1/T3 for refund, T2/T3 for warranty, T1/T2/T3 for both and nobody for identical text. T3 retained refund and warranty once each for the joint edit. Every other eligible ID was deferred as `NOT_RUN`. An empty ranking recorded zero candidates. Missing traces, skipped rankings and unresolved mappings produced distinct gaps.
+
+In a separate D15 runtime replay, Q1 retrieved and cited `refund-policy` R1 passage 0, “Refund 30 days”. D16 mapped that old passage to `refund` (30 → 14 days). The selector selected Q1 once with `RETRIEVED` and `CITED` reasons. Q2 ranked R2 refund (1) and warranty (0) and cited only refund. Q8 ranked two R2 passages (0, 0) and abstained. Both were deferred for the R1 → R2 comparison because their evidence belonged to R2. Every ranked passage counts, so a later R2 warranty edit can select Q2 even with zero overlap.
+
+New G1 has no past passage for T4 to match. Mandatory Q7 remains an independent pilot requirement. Matching new content and measuring selection coverage remain future work.
+
+**Next** Select D18 separately. The Week 3 gate remains pending D21.
 
 ## Daily entry (copy one each day, 5 minutes)
 
