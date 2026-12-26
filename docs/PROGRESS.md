@@ -1,13 +1,14 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D15 — DONE](#d15-sign-off--25-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
-**Last application test run** 25 December 2026, local Windows, `199 passed in 0.84s` (exit code 0) at D15 sign-off.
-**Next action** Select [D16 — Compare document sections](plans/WEEK_03.md#d16--day-16-compare-document-sections-23-dec-2026) separately. Begin with the owner's R1/R2 section predictions and a focused test-first plan for approval. The reviewed Week 2 merge into `main` needs separate approval.
+**Last signed-off ticket** [D16 — DONE](#d16-sign-off--26-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
+**Last application test run** 26 December 2026, local Windows, `211 passed in 1.02s` (exit code 0) at D16 sign-off.
+**Next action** Select [D17 — Select by past lineage](plans/WEEK_03.md#d17--day-17-select-by-past-lineage-24-dec-2026) separately with “Update RAGOps milestone”.
 
 ## Latest development checkpoint
 
-- **Resume point** [D15 — Record structured traces](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. The local trace links observed eligibility, ranking and citation to a frozen snapshot and runtime version. D16 awaits separate selection. The Week 3 gate is pending D21.
+- **Resume point** [D16 — Compare document sections](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D17 awaits separate selection. The Week 3 gate is pending D21.
+- **D16 verification (26 December 2026)** Section tests 12 passed, model/registry/trace checks 48 passed, full suite 211 passed (all exit 0). The owner confirmed the refund-only change and preserved R1. See [D16 sign-off](#d16-sign-off--26-december-2026).
 - **D15 verification (25 December 2026)** Trace checks 9 passed, resolver/retrieval/comparison checks 92 passed, full suite 199 passed (all exit 0). Manas confirmed the independent Q2 replay matched his prediction and completed teach-back. See [D15 sign-off](#d15-sign-off--25-december-2026) for the sampled runs, failures and limits.
 - **D14 verification (22 December 2026)** Python 3.15.3. CLI printed `LOCAL PILOT`. The focused Week 2 checks and full suite returned `150 passed in 0.82s` and `190 passed in 1.03s`, respectively. Sign-off reruns returned `150 passed in 0.62s` and `190 passed in 0.73s` (all exit 0). The public-API demonstration exited 0, reproduced all D13 pinned snapshot/gold/manifest identities, eight replay results and the SQLite histories. Nine visible outcomes passed, with six failing and four uncertain direct evaluation controls. Paired comparisons returned one legitimate change, three unchanged passes, two harmful regression controls and four inconclusive controls. No confirmed blocking defect was observed. See the [D14 sign-off](#d14-sign-off--22-december-2026). Pre-sign-off local and published tips matched at `0c5b0be084752c5adec1fbd11250a9501738efc5`.
 - **D13 sign-off verification (22 December 2026)** Python 3.15.3. `.\.venv\Scripts\python.exe -m pytest -q tests/test_comparison.py --tb=short` reported `42 passed in 0.24s` and `.\.venv\Scripts\python.exe -m pytest -q` reported `190 passed in 0.98s` (both exit 0). The D13 test SHA-256 matches the test-first file, `8D5DE6DB25416B315501B3DEFFF7B45277927FEF8C7115585B264EB17A0D7457`. Pre-sign-off local and remote development tips matched at `4d617c3993c06e717b5a89406c7a360a5d6088aa`. See the [D13 sign-off](#d13-sign-off--22-december-2026).
@@ -39,7 +40,7 @@
 |---|---|---|---|
 | W01 | 8–14 Dec 2026 | DONE | D01–D07 signed off. Week 1 gate met on 20 Dec 2026; CLI exit 0, 40 tests passed, owner review completed. |
 | W02 | 15–21 Dec 2026 | DONE | D08–D14 signed off on 22 Dec 2026. Week 2 gate met: 150 focused and 190 full-suite tests passed, nine visible PASS, deliberate harmful and benign controls, reproduced frozen identities and durable revision history, owner review completed. Reviewed milestone merge awaits separate approval. |
-| W03 | 22–28 Dec 2026 | IN_PROGRESS | D15 signed off on 25 December 2026. Local answered, clarification, abstention and interrupted traces verified. Week 3 gate pending D21. |
+| W03 | 22–28 Dec 2026 | IN_PROGRESS | D15 traces and D16 section comparisons signed off through 26 December 2026. Week 3 gate pending D21. |
 | W04 | 29 Dec 2026–4 Jan 2027 | NOT_STARTED | — |
 
 ## D01 sign-off — 13 December 2026
@@ -385,6 +386,31 @@ An inline demonstration piped to `.\.venv\Scripts\python.exe -B -` produced thes
 - **Observed stages** A completed ranking of blank passages yielded an empty list. A controlled passage-reader exception yielded `INFRA_ERROR` with `RuntimeError`, retaining the completed R2 decision while ranking and result remained absent. Q1 and Q3 both returned R1. Q1 excluded R2 because it was not yet effective, Q3 because it was observed after the knowledge cutoff.
 - **Reproducibility** [versions.py](../ragops/versions.py) supplies the shared reference digest `96d9f201633618d641215d7d3b5f1dc17a2870e59aaf55124592fe3fcd841f74` to traces and [comparison.py](../ragops/comparison.py). The [D13 pinned records](#actual-frozen-knowledge-and-run-identities) retain their original versions. Reconstructing the historical Q4 manifest reproduced its recorded ID and replay rejected the incompatible reference version. With a fresh manifest, Q4 passed against the same snapshot and reviewed gold. The original R1 and R2 observation dates remain 2026-01-01 and 2026-11-01. Manifests and evaluator labels stay outside trace capture.
 - **Next** Select D16 separately to compare document sections. The Week 3 gate remains pending D21.
+
+## D16 sign-off — 26 December 2026
+
+**DONE.** The owner confirmed the independent R1/R2 comparison and historical read, answered both teach-back questions and authorized publication. One clarification during review was that a reviewed stable key survives a heading rename. A changed text hash alone cannot establish customer harm.
+
+### D16 sign-off checks
+
+The test-first whole-document baseline failed one assertion because it could only identify a changed policy. After approval, [compare_sections](../ragops/sections.py) and [its tests](../tests/test_sections.py) verified the fixture-based B07 and S02 comparison, retaining identities for D01/D02. Local and published development tips matched at `66b9a2e2aa03d06934dd95a3c39115a0c8ad4a8f` before sign-off.
+
+| Windows command | Result | Exit |
+| --- | --- | --- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_sections.py` | 12 passed in 0.05s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py tests/test_registry.py tests/test_traces.py` | 48 passed in 0.22s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 211 passed in 1.02s | 0 |
+
+R1 `c4a1fab6825a295f3f29b6769e564a82f3ebf8b4efff2479109ca848862af1de` → R2 `ef4ac337efda8be5b9213f1b004c71fdccee20a68540a557d0e4aea0061fb903` for `refund-policy`:
+
+| Key | R1 passage and SHA-256 prefix | R2 passage and SHA-256 prefix | Status |
+| --- | --- | --- | --- |
+| refund | 0 · Refund 30 days · `e85009f1` | 0 · Refund 14 days · `3b606163` | MODIFIED |
+| warranty | 1 · warranty 12 months · `5362a286` | 1 · warranty 12 months · `5362a286` | UNCHANGED |
+
+Repeat output matched and registry history stayed intact. R2 against itself gave two unchanged clauses. Controls covered addition, removal with retained old evidence, reorder, heading edit, UNKNOWN for incomplete or conflicting keys, and rejection of a separate gift-card document. Exact UTF-8 hashing trims outer passage whitespace. Key assignments require human review. A unique but incorrectly assigned key can mislead the comparison.
+
+**Next** Select D17 separately for past-lineage selection. Week 3 remains pending D21.
 
 ## Daily entry (copy one each day, 5 minutes)
 
