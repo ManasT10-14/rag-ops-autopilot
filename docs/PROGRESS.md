@@ -1,13 +1,13 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D17 — DONE](#d17-sign-off--26-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
-**Last application test run** 26 December 2026, local Windows, `221 passed in 1.02s` (exit code 0) at D17 sign-off.
-**Next action** Select [D18 — Add bounded hybrid signal](plans/WEEK_03.md#d18--day-18-add-bounded-hybrid-signal-25-dec-2026) separately with “Update RAGOps milestone”.
+**Last signed-off ticket** [D18 — DONE](#d18-sign-off--28-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
+**Last application test run** 28 December 2026, local Windows, `231 passed in 0.87s` (exit code 0) at D18 sign-off.
+**Next action** Select [D19 — Benchmark comparison](plans/WEEK_03.md#d19--day-19-benchmark-comparison-26-dec-2026) separately with “Update RAGOps milestone”.
 
 ## Latest development checkpoint
 
-- **Resume point** [D17 — Select by past lineage](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D18 awaits separate selection. The Week 3 gate is pending D21.
+- **Resume point** [D18 — Add bounded hybrid signal](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D19 awaits separate selection. The Week 3 gate is pending D21.
 - **D16 verification (26 December 2026)** Section tests 12 passed, model/registry/trace checks 48 passed, full suite 211 passed (all exit 0). The owner confirmed the refund-only change and preserved R1. See [D16 sign-off](#d16-sign-off--26-december-2026).
 - **D15 verification (25 December 2026)** Trace checks 9 passed, resolver/retrieval/comparison checks 92 passed, full suite 199 passed (all exit 0). Manas confirmed the independent Q2 replay matched his prediction and completed teach-back. See [D15 sign-off](#d15-sign-off--25-december-2026) for the sampled runs, failures and limits.
 - **D14 verification (22 December 2026)** Python 3.15.3. CLI printed `LOCAL PILOT`. The focused Week 2 checks and full suite returned `150 passed in 0.82s` and `190 passed in 1.03s`, respectively. Sign-off reruns returned `150 passed in 0.62s` and `190 passed in 0.73s` (all exit 0). The public-API demonstration exited 0, reproduced all D13 pinned snapshot/gold/manifest identities, eight replay results and the SQLite histories. Nine visible outcomes passed, with six failing and four uncertain direct evaluation controls. Paired comparisons returned one legitimate change, three unchanged passes, two harmful regression controls and four inconclusive controls. No confirmed blocking defect was observed. See the [D14 sign-off](#d14-sign-off--22-december-2026). Pre-sign-off local and published tips matched at `0c5b0be084752c5adec1fbd11250a9501738efc5`.
@@ -435,6 +435,38 @@ In a separate D15 runtime replay, Q1 retrieved and cited `refund-policy` R1 pass
 New G1 has no past passage for T4 to match. Mandatory Q7 remains an independent pilot requirement. Matching new content and measuring selection coverage remain future work.
 
 **Next** Select D18 separately. The Week 3 gate remains pending D21.
+
+## D18 sign-off — 28 December 2026
+
+**DONE.** The owner independently replayed “unused gift cards”, verified the scores and slot assignments, explained why missing Q7 evidence requires HOLD absent a hard failure and authorized sign-off. The [selector](../ragops/hybrid.py) and [tests](../tests/test_hybrid.py) cover word matching, past lineage and their union under a shared local budget. Synthetic questions arrive by ID because historical traces contain a digest.
+
+### D18 sign-off checks
+
+The focused baseline failed once because past lineage proposed only T1 and T3. An initial implementation collection error from a stray character was corrected before verification. Local Windows Python 3.15.3 produced these sign-off results.
+
+| Command | Result | Exit |
+| --- | --- | --- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_hybrid.py` | 10 passed in 0.06s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_lineage.py tests/test_sections.py tests/test_traces.py` | 31 passed in 0.15s | 0 |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 231 passed in 0.87s | 0 |
+
+### D18 selector reports
+
+The local replay exited 0. All methods used T1–T4, the R1 → R2 refund edit, separate G1, budget 3, required T1 (severity 10) and seed 42. After required checks, reserve one audit inside the limit when possible. Rank by best distinct-word score per passage, breaking ties by ascending ID. Draw from the sorted remaining pool without replacement.
+
+| Method for “gift cards” | Candidates | Required | Ranked | Audit | Deferred | Unused |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lineage | T1, T3 | T1 | T3 | T2 | T4 NOT_RUN | 0 |
+| Lexical | T1, T3, T4 | T1 | T3 | T2 | T4 NOT_RUN | 0 |
+| Hybrid | T1, T3, T4 | T1 | T3 | T2 | T4 NOT_RUN | 0 |
+
+T1 and T3 retrieved the old refund passage and each shared “refund” with R2 and G1. Warranty was unchanged. T4 had an empty ranking. It matched “gift” in G1 (`gift-card-policy`, source `novacart-gift-cards`, revision `17f3930b08fc7c9d36206551f3937f420a286c99fcb350dd481bb587eb975279`, passage 0). Its score of 1 tied T3. Reversing input order reproduced the reports.
+
+The owner replay and sign-off replay agreed. “Unused gift cards” scored 0 on R2 and 2 on G1 (“unused”, “gift”). Lexical and hybrid reserved T1, ranked T4, audited T2 and deferred T3 as NOT_RUN. Lineage kept the original selection. With four equally severe required checks, all three methods selected T1/T2/T3, skipped the audit and flagged T4 as missed with insufficient coverage.
+
+The shipping question matched “days” even though delivery was unrelated. A question about returning an unspent voucher missed G1 because it shared no words. The selector reports omissions only. A passing toy T4 cannot supply mandatory Q7 evidence for the exact repair candidate. Exhaustive comparison awaits D19.
+
+**Next** Select D19 separately. The Week 3 gate remains pending D21.
 
 ## Daily entry (copy one each day, 5 minutes)
 
