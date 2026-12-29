@@ -1,13 +1,13 @@
 # Progress — facts, not calendar promises
 
 **Published main baseline** Week 1 Foundation was merged through [PR #1](https://github.com/ManasT10-14/rag-ops-autopilot/pull/1) on 20 December 2026. Local and GitHub `main` match at `46d9151e171a98b17b6fd8034b1d69539da1750c`, preserving the signed-off D01–D07 history. The initial project baseline was `8738b83` on 13 December 2026.
-**Last signed-off ticket** [D18 — DONE](#d18-sign-off--28-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
-**Last application test run** 28 December 2026, local Windows, `231 passed in 0.87s` (exit code 0) at D18 sign-off.
-**Next action** Select [D19 — Benchmark comparison](plans/WEEK_03.md#d19--day-19-benchmark-comparison-26-dec-2026) separately with “Update RAGOps milestone”.
+**Last signed-off ticket** [D19 — DONE](#d19-sign-off--29-december-2026). Week 3 in progress. Week 1 and Week 2 gates met.
+**Last application test run** 29 December 2026, local Windows, `241 passed in 1.30s` (exit code 0) at D19 sign-off.
+**Next action** Select [D20 — Isolated fault fixture](plans/WEEK_03.md#d20--day-20-isolated-fault-fixture-27-dec-2026) separately with “Update RAGOps milestone”.
 
 ## Latest development checkpoint
 
-- **Resume point** [D18 — Add bounded hybrid signal](ACTIVE_MILESTONE.md) is signed off on `ragops-dev`. D19 awaits separate selection. The Week 3 gate is pending D21.
+- **Resume point** [D19 — Benchmark comparison](#d19-sign-off--29-december-2026) is signed off on `ragops-dev`. D20 awaits separate selection. The Week 3 gate is pending D21.
 - **D16 verification (26 December 2026)** Section tests 12 passed, model/registry/trace checks 48 passed, full suite 211 passed (all exit 0). The owner confirmed the refund-only change and preserved R1. See [D16 sign-off](#d16-sign-off--26-december-2026).
 - **D15 verification (25 December 2026)** Trace checks 9 passed, resolver/retrieval/comparison checks 92 passed, full suite 199 passed (all exit 0). Manas confirmed the independent Q2 replay matched his prediction and completed teach-back. See [D15 sign-off](#d15-sign-off--25-december-2026) for the sampled runs, failures and limits.
 - **D14 verification (22 December 2026)** Python 3.15.3. CLI printed `LOCAL PILOT`. The focused Week 2 checks and full suite returned `150 passed in 0.82s` and `190 passed in 1.03s`, respectively. Sign-off reruns returned `150 passed in 0.62s` and `190 passed in 0.73s` (all exit 0). The public-API demonstration exited 0, reproduced all D13 pinned snapshot/gold/manifest identities, eight replay results and the SQLite histories. Nine visible outcomes passed, with six failing and four uncertain direct evaluation controls. Paired comparisons returned one legitimate change, three unchanged passes, two harmful regression controls and four inconclusive controls. No confirmed blocking defect was observed. See the [D14 sign-off](#d14-sign-off--22-december-2026). Pre-sign-off local and published tips matched at `0c5b0be084752c5adec1fbd11250a9501738efc5`.
@@ -467,6 +467,43 @@ The owner replay and sign-off replay agreed. “Unused gift cards” scored 0 on
 The shipping question matched “days” even though delivery was unrelated. A question about returning an unspent voucher missed G1 because it shared no words. The selector reports omissions only. A passing toy T4 cannot supply mandatory Q7 evidence for the exact repair candidate. Exhaustive comparison awaits D19.
 
 **Next** Select D19 separately. The Week 3 gate remains pending D21.
+
+## D19 sign-off — 29 December 2026
+
+**DONE.** The owner independently checked the report, counted the Q2 audit once, recomputed 40% savings and explained why a confirmed mandatory failure on the exact candidate overrides 99% recall. The [benchmark](../ragops/benchmark.py), [shared allocation rules](../ragops/hybrid.py) and [acceptance tests](../tests/test_benchmark.py) cover the visible local portions of D10–D12, F26–F28 and S28/S30. Local and remote development tips matched at `bc0cfb5` before sign-off.
+
+### D19 sign-off checks
+
+The first behavioral check failed because the D18 selection report could not identify missed harmful IDs. The approved runner now compares independently executed pairs. Windows Python 3.15.3 sign-off reruns all exited 0.
+
+| Command | Result |
+| --- | --- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_benchmark.py` | 10 passed in 0.14s |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_hybrid.py tests/test_comparison.py tests/test_evaluator.py` | 98 passed in 0.47s |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 241 passed in 1.30s |
+
+### D19 benchmark evidence
+
+Run each command twice from the repository root. Independent subprocess replays produced identical JSON bytes within each configuration (exit 0).
+
+| Command | Bytes per run | Exhaustive harm | Selective results |
+| --- | ---: | --- | --- |
+| `.\.venv\Scripts\python.exe -m ragops.benchmark` | 15782 | None | All CHECKS_PASS, recall N/A |
+| `.\.venv\Scripts\python.exe -m ragops.benchmark --stale-q2` | 16503 | Q2 | All detected Q2, recall 1/1, REJECT |
+| `.\.venv\Scripts\python.exe -m ragops.benchmark --seed 42 --budget 3 --stale-q2` | 16117 | Q2 | Random detected Q2, recall 1/1. Lineage, lexical and hybrid missed Q2, recall 0/1. All REJECT. |
+
+The R1 to R2 plus G1 reference ran Q1, Q2, Q6, Q7 and Q8. Healthy Q2 legitimately changed from 30 to 14 days. The isolated control supplied the old answer under the candidate manifest. Every method completed three distinct pairs including required Q7 and one audit, saving (5 − 3)/5 = 40% of pair executions. Historical trace setup is excluded. No repeats or incomplete attempts occurred in these reports.
+
+| Seed | Methods | Required | Ranked | Audit | Deferred NOT_RUN |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Lineage, lexical, hybrid | Q7 | Q1 | Q2 | Q6, Q8 |
+| 1 | Random | Q7 | Q2 | Q1 | Q6, Q8 |
+| 42 | Lineage, lexical, hybrid | Q7 | Q1 | Q8 | Q2, Q6 |
+| 42 | Random | Q7 | Q1 | Q2 | Q6, Q8 |
+
+Q1 and Q2 shared the same wording and tied on ranking signals. Ascending ID favored Q1. At seed 42 only random audited Q2. Exhaustive evidence rejected the candidate while the other three methods kept Q2 deferred. Separate tests verified HOLD for skipped Q7 without a hard failure and REJECT for confirmed Q7 failure. Five synthetic cases and one controlled observation support only local pair counts. Production costs, general selector superiority and actual release eligibility remain unmeasured.
+
+**Next** Select D20 separately. The Week 3 gate remains pending D21.
 
 ## Daily entry (copy one each day, 5 minutes)
 

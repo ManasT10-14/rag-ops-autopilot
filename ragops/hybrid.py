@@ -82,6 +82,7 @@ def _allocate(
     eligible: set[str], observed: dict[str, tuple[SelectionReason, ...]],
     matches: dict[str, tuple[WordMatch, ...]], gaps: dict[str, str],
     missing_text: set[str], required: dict[str, int], budget: int, seed: int,
+    *, random_order: bool = False,
 ) -> BudgetReport:
     candidates = set(observed) | set(matches)
     priority = sorted(required, key=lambda q: (-required[q], q))
@@ -95,10 +96,15 @@ def _allocate(
         best = max((match.score for match in matches.get(query_id, ())), default=0)
         return -best, query_id
 
-    ordered = sorted(candidates & remaining, key=rank)
+    rng = Random(seed)
+    if random_order:
+        candidates = eligible.copy()
+        ordered = rng.sample(sorted(remaining), len(remaining))
+    else:
+        ordered = sorted(candidates & remaining, key=rank)
     ranked = tuple(ordered[:space - audit_size])
     pool = sorted(remaining.difference(ranked))
-    audit = tuple(Random(seed).sample(pool, audit_size))
+    audit = tuple(rng.sample(pool, audit_size))
     selected = reserved + ranked + audit
     deferred = dict.fromkeys(sorted(eligible.difference(selected)), "NOT_RUN")
     return BudgetReport(
@@ -107,6 +113,16 @@ def _allocate(
         audit=audit, selected=selected, deferred=deferred,
         missed_required=set(required).difference(selected), budget=budget, seed=seed,
     )
+
+
+def select_random(
+    eligible: Iterable[str], *, required: Mapping[str, int], budget: int, seed: int,
+) -> BudgetReport:
+    """Sample without replacement under the same required and audit rules."""
+    if budget < 0:
+        raise ValueError("Budget cannot be negative")
+    return _allocate(set(eligible), {}, {}, {}, set(), dict(required), budget, seed,
+                     random_order=True)
 
 
 def select_with_budget(
